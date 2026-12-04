@@ -1,0 +1,3984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recent Events — Seminars & Technical Briefings | Bio-Station Limited (Prototype)</title>
+  <meta name="description" content="Recent Hong Kong life-science seminars, workshops, and vendor showcases (labeled placeholder records) for Bio-Station Limited.">
+  <style>
+    :root {
+      --blue-950: #00234d;
+      --blue-900: #003775;
+      --blue-800: #004ea2;
+      --blue-700: #0062bd;
+      --blue-600: #0078d4;
+      --blue-500: #009de1;
+      --blue-400: #38b6f0;
+      --blue-300: #7ccbf5;
+      --blue-200: #bfdff8;
+      --blue-100: #e3f2fd;
+      --blue-50: #f2f8fe;
+      --slate-900: #0c1f3a;
+      --slate-700: #2b4162;
+      --slate-600: #4a607d;
+      --slate-500: #647b96;
+      --slate-300: #c5d6e8;
+      --slate-200: #dce8f5;
+      --slate-100: #eef5fc;
+      --white: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0, 55, 117, 0.06);
+      --shadow-md: 0 6px 20px rgba(0, 55, 117, 0.09);
+      --shadow-lg: 0 18px 40px rgba(0, 35, 77, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--slate-900);
+      background-color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Prototype Notice Banner (Blue & White) */
+    .proto-banner {
+      background: var(--blue-100);
+      border-bottom: 1px solid var(--blue-200);
+      color: var(--blue-900);
+      font-size: 0.8125rem;
+      padding: 8px 0;
+    }
+
+    .proto-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-800);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .proto-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Top Utility Bar */
+    .utility-bar {
+      background: var(--blue-950);
+      color: #dbeafe;
+      font-size: 0.8rem;
+      padding: 8px 0;
+    }
+
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-highlights {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-highlights span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .utility-contacts {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .utility-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e8f4fd;
+      transition: color 0.15s ease;
+    }
+
+    .utility-link:hover {
+      color: var(--blue-300);
+    }
+
+    .utility-link.wa-pill {
+      background: rgba(0, 157, 225, 0.22);
+      border: 1px solid rgba(124, 203, 245, 0.45);
+      color: var(--white);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .utility-link.wa-pill:hover {
+      background: var(--blue-500);
+      border-color: var(--blue-500);
+      color: var(--white);
+    }
+
+    /* Sticky Main Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+      max-width: 175px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-proto-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid var(--blue-200);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Header Search */
+    .header-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 540px;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--blue-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 3px 5px 3px 12px;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input-box:focus-within {
+      background: var(--white);
+      border-color: var(--blue-800);
+      box-shadow: 0 0 0 3px rgba(0, 78, 162, 0.14);
+    }
+
+    .search-input-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      padding: 6px 8px;
+      color: var(--slate-900);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-submit-btn {
+      border: 0;
+      background: var(--blue-800);
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .search-submit-btn:hover {
+      background: var(--blue-500);
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-height: 390px;
+      overflow-y: auto;
+      z-index: 120;
+      display: none;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .search-dropdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: var(--blue-50);
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 0.78rem;
+      color: var(--blue-900);
+      font-weight: 600;
+    }
+
+    .search-result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-100);
+      transition: background 0.12s ease;
+    }
+
+    .search-result-row:hover {
+      background: var(--blue-50);
+    }
+
+    .search-result-row:last-child {
+      border-bottom: 0;
+    }
+
+    .sr-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .sku-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--blue-800);
+      color: var(--white);
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .sr-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .sr-sub {
+      font-size: 0.77rem;
+      color: var(--slate-500);
+    }
+
+    .sr-empty {
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--slate-600);
+      font-size: 0.88rem;
+    }
+
+    /* Header Actions & Primary Multi-Page Nav Bar */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .enquiry-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-800);
+      color: var(--white);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 78, 162, 0.24);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .enquiry-trigger:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+    }
+
+    .cart-count-badge {
+      background: var(--white);
+      color: var(--blue-800);
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0 6px;
+    }
+
+    .header-nav-bar {
+      border-top: 1px solid var(--slate-100);
+      background: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      padding: 10px 14px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-800);
+      background: var(--blue-50);
+    }
+
+    .nav-links a.active {
+      color: var(--blue-800);
+      font-weight: 700;
+      background: var(--blue-50);
+      border-bottom-color: var(--blue-800);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      border-radius: 8px;
+      padding: 8px;
+      color: var(--blue-800);
+      cursor: pointer;
+    }
+
+    .mobile-nav-panel {
+      display: none;
+      padding: 12px 0 16px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .mobile-nav-panel.open {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mobile-nav-links a {
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-900);
+    }
+
+    .mobile-nav-links a.active {
+      background: var(--blue-800);
+      border-color: var(--blue-800);
+      color: var(--white);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue-800);
+      color: var(--white);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-900);
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue-500);
+      color: var(--white);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-accent:hover {
+      background: var(--blue-700);
+    }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue-900);
+      color: var(--white);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-800);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--blue-800);
+      border: 1.5px solid var(--blue-200);
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue-800);
+      background: var(--blue-50);
+      color: var(--blue-900);
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--blue-800);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-white:hover {
+      background: var(--blue-100);
+    }
+
+    /* Home Hero Section (Bio-Station Deep to Medium Blue) */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #00234d 0%, #004ea2 56%, #0078c8 100%);
+      color: var(--white);
+      padding: 46px 0 42px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 84% 18%, rgba(0, 157, 225, 0.34), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(124, 203, 245, 0.18), transparent 36%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, 38px 38px, 38px 38px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 1.02rem;
+      color: #e0f2fe;
+      max-width: 650px;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: #eff6ff;
+    }
+
+    .hero-pillars span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    /* Subpage Hero Banner */
+    .page-hero {
+      position: relative;
+      background: linear-gradient(135deg, #002b5c 0%, #004ea2 62%, #0077cc 100%);
+      color: var(--white);
+      padding: 34px 0 32px;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 86% 24%, rgba(0, 157, 225, 0.3), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: auto, 36px 36px, 36px 36px;
+      pointer-events: none;
+    }
+
+    .page-hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .page-hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #e0f2fe;
+      max-width: 720px;
+    }
+
+    /* Hero Search Box */
+    .hero-search-card {
+      background: var(--white);
+      color: var(--slate-900);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 35, 77, 0.3);
+    }
+
+    .hero-search-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-search-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--blue-50);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 0 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hero-search-input-wrap:focus-within {
+      background: var(--white);
+      border-color: var(--blue-800);
+      box-shadow: 0 0 0 3px rgba(0, 78, 162, 0.14);
+    }
+
+    .hero-search-input-wrap input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      padding: 12px 8px;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      outline: none;
+    }
+
+    .sample-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--blue-200);
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn.mono {
+      font-family: var(--font-mono);
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--blue-800);
+      border-color: var(--blue-800);
+      color: var(--white);
+    }
+
+    .hero-live-results {
+      margin-top: 12px;
+      border-top: 1px solid var(--slate-200);
+      padding-top: 10px;
+      display: none;
+    }
+
+    .hero-live-results.open {
+      display: block;
+    }
+
+    .hero-results-list {
+      max-height: 270px;
+      overflow-y: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Hero Right Info Panel */
+    .hero-side-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-side-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-side-card p {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      color: #dbeafe;
+    }
+
+    .side-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .side-metric {
+      background: rgba(0, 35, 77, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .side-metric strong {
+      display: block;
+      font-size: 1.06rem;
+      color: var(--blue-300);
+      line-height: 1.2;
+    }
+
+    .side-metric span {
+      font-size: 0.74rem;
+      color: #dbeafe;
+    }
+
+    .side-contact-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .side-contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      transition: background 0.15s ease;
+    }
+
+    .side-contact-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .side-contact-btn.primary-action {
+      background: var(--blue-500);
+      border-color: var(--blue-400);
+    }
+
+    .side-contact-btn.primary-action:hover {
+      background: var(--blue-700);
+    }
+
+    /* Three Quick Entries */
+    .quick-entries {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .quick-entry-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--white);
+      color: var(--slate-900);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--shadow-md);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+    }
+
+    .quick-entry-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--blue-500);
+    }
+
+    .qe-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-100);
+      color: var(--blue-800);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .quick-entry-card h3 {
+      margin: 0 0 3px;
+      font-size: 0.96rem;
+      color: var(--blue-900);
+    }
+
+    .quick-entry-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--slate-600);
+      line-height: 1.42;
+    }
+
+    /* Section Styling */
+    section.band {
+      padding: 50px 0;
+      background: var(--white);
+    }
+
+    section.band.tint {
+      background: var(--blue-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-500);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.36rem, 2.3vw, 1.82rem);
+      color: var(--blue-900);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: var(--slate-600);
+      max-width: 680px;
+    }
+
+    /* Category & Highlight Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-100), #cce7fb);
+      color: var(--blue-800);
+      display: grid;
+      place-items: center;
+    }
+
+    .cat-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-800);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .category-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      color: var(--blue-900);
+    }
+
+    .category-card p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    .cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tags span {
+      font-size: 0.75rem;
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .card-link-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .card-link-cta:hover {
+      color: var(--blue-500);
+      text-decoration: underline;
+    }
+
+    /* Home Mini Brand Grid */
+    .home-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .home-brand-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+
+    .home-brand-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .home-brand-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.14rem;
+      color: var(--blue-800);
+    }
+
+    .home-brand-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--slate-600);
+    }
+
+    /* About Us Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-story-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .about-story-card p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--slate-700);
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .about-pillar {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .about-pillar strong {
+      display: block;
+      font-size: 0.89rem;
+      color: var(--blue-900);
+      margin-bottom: 3px;
+    }
+
+    .about-pillar span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      line-height: 1.42;
+    }
+
+    .about-office-card {
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .about-office-card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.18rem;
+    }
+
+    .about-office-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: #dbeafe;
+    }
+
+    .about-contact-list {
+      display: grid;
+      gap: 8px;
+      background: rgba(0, 35, 77, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.85rem;
+    }
+
+    .about-contact-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .about-contact-list span {
+      color: #bae6fd;
+    }
+
+    .about-contact-list a {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .about-contact-list a:hover {
+      color: var(--blue-300);
+      text-decoration: underline;
+    }
+
+    /* Trust / Capabilities Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .trust-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue-800);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .trust-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--blue-900);
+    }
+
+    .trust-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+    }
+
+    /* Main Brands (4 Core Cards) */
+    .main-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .main-brand-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-top: 4px solid var(--blue-800);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .main-brand-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .main-brand-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .main-brand-name {
+      font-size: 1.34rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--blue-800);
+      margin: 0;
+    }
+
+    .main-brand-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid var(--blue-200);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .main-brand-intro {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+
+    .main-brand-details {
+      display: grid;
+      gap: 8px;
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.83rem;
+      color: var(--slate-600);
+    }
+
+    .main-brand-details strong {
+      color: var(--blue-900);
+    }
+
+    .secondary-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .secondary-brand-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-brand-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .secondary-brand-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--blue-800);
+    }
+
+    .secondary-brand-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+
+    /* Catalog & Filter Toolbar */
+    .catalog-toolbar {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--blue-200);
+      background: var(--white);
+      color: var(--blue-900);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--blue-800);
+      background: var(--blue-100);
+    }
+
+    .tab-btn.active {
+      background: var(--blue-800);
+      border-color: var(--blue-800);
+      color: var(--white);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-search-input {
+      border: 1.5px solid var(--slate-300);
+      background: var(--white);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      color: var(--slate-900);
+      min-width: 220px;
+      outline: none;
+    }
+
+    .catalog-search-input:focus {
+      border-color: var(--blue-800);
+      box-shadow: 0 0 0 2px rgba(0, 78, 162, 0.14);
+    }
+
+    .toolbar-select {
+      border: 1.5px solid var(--slate-300);
+      background: var(--white);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      color: var(--slate-900);
+      font-weight: 600;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--blue-900);
+      background: var(--white);
+      border: 1px solid var(--blue-200);
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--blue-800);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+
+    .brand-quick-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+
+    .active-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    /* Product Cards Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .prod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .cat-mini {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sku-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 6px;
+    }
+
+    .sku-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      border-radius: 6px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+
+    .sku-copy-btn:hover {
+      border-color: var(--blue-800);
+      background: var(--blue-100);
+    }
+
+    .sample-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ref-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid var(--blue-200);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .product-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--slate-900);
+    }
+
+    .prod-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--slate-600);
+    }
+
+    .prod-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+    }
+
+    .prod-specs span {
+      display: block;
+      color: var(--slate-500);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .prod-specs strong {
+      color: var(--slate-900);
+      font-weight: 700;
+    }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .stock-pill.in-stock {
+      background: var(--blue-100);
+      color: var(--blue-800);
+      border: 1px solid var(--blue-200);
+    }
+
+    .stock-pill.indent {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .price-note {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .add-enquiry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-800);
+      color: var(--white);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .add-enquiry-btn:hover {
+      background: var(--blue-900);
+    }
+
+    .add-enquiry-btn.in-cart {
+      background: var(--blue-500);
+    }
+
+    .add-enquiry-btn.in-cart:hover {
+      background: var(--blue-700);
+    }
+
+    /* Custom SKU Add Bar */
+    .custom-sku-bar {
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--blue-950), var(--blue-800));
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .custom-sku-bar h3 {
+      margin: 0 0 3px;
+      font-size: 1.02rem;
+    }
+
+    .custom-sku-bar p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    .custom-sku-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .custom-sku-form input,
+    .custom-sku-form select {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .custom-sku-form select option {
+      color: var(--slate-900);
+      background: var(--white);
+    }
+
+    .custom-sku-form input::placeholder {
+      color: #dbeafe;
+    }
+
+    /* Promotions Section */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-top: 4px solid var(--blue-500);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid var(--blue-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .promo-card h3 {
+      margin: 10px 0 6px;
+      font-size: 1.06rem;
+      color: var(--blue-900);
+    }
+
+    .promo-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--slate-600);
+    }
+
+    .promo-meta {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    /* Recent Events Section */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .event-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-top: 4px solid var(--blue-800);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .event-date-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--blue-800);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .event-placeholder-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-800);
+      background: var(--blue-100);
+      border: 1px solid var(--blue-200);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .event-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--blue-900);
+      line-height: 1.35;
+    }
+
+    .event-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    .event-meta {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-100);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Callout Banner (Blue & White) */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 58%, var(--blue-600) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2,
+    .cta-banner h3 {
+      margin: 0 0 6px;
+      color: var(--white);
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 0.92rem;
+      max-width: 640px;
+    }
+
+    .cta-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Contact & On-Page Enquiry Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .channel-box {
+      border: 1px solid var(--blue-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--blue-50);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .channel-box:hover {
+      border-color: var(--blue-800);
+      background: var(--blue-100);
+    }
+
+    .channel-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+
+    .channel-value {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--blue-800);
+      word-break: break-word;
+    }
+
+    .office-box {
+      background: linear-gradient(135deg, var(--blue-950), var(--blue-800));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .office-box h3 {
+      margin: 6px 0 8px;
+      font-size: 1.18rem;
+    }
+
+    .office-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .office-hours {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.84rem;
+      color: #eff6ff;
+    }
+
+    .contact-enquiry-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .surface-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--blue-950);
+      color: #cfe3f8;
+      padding: 44px 0 28px;
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr 0.9fr 1.2fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .footer-logo-badge img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 12px;
+      color: var(--white);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue-300);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #9ec5e8;
+    }
+
+    /* Enquiry Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 35, 77, 0.56);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .enquiry-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100vw);
+      background: var(--white);
+      z-index: 210;
+      box-shadow: -12px 0 40px rgba(0, 35, 77, 0.24);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .enquiry-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--blue-800);
+      color: var(--white);
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: 0;
+      color: var(--white);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 28px;
+    }
+
+    .response-time-note {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      color: var(--blue-900);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .cart-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .cart-list-head h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--blue-900);
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      color: var(--blue-800);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .text-btn:hover {
+      color: var(--blue-500);
+    }
+
+    .cart-items-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--blue-50);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-item-info {
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin: 3px 0 2px;
+    }
+
+    .cart-item-meta {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--blue-200);
+      background: var(--white);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--blue-800);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--blue-100);
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: 0;
+      color: var(--slate-500);
+      cursor: pointer;
+      padding: 4px;
+      margin-left: 2px;
+    }
+
+    .remove-item-btn:hover {
+      color: var(--blue-900);
+    }
+
+    .empty-cart-box {
+      border: 1.5px dashed var(--blue-200);
+      background: var(--blue-50);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--slate-600);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .drawer-divider {
+      border: 0;
+      border-top: 1px solid var(--slate-200);
+      margin: 18px 0;
+    }
+
+    /* Enquiry Form */
+    .enquiry-form h3 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: var(--blue-900);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      border: 1.5px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      color: var(--slate-900);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--blue-800);
+      box-shadow: 0 0 0 2px rgba(0, 78, 162, 0.12);
+    }
+
+    .prefilled-summary {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--blue-50);
+      color: var(--slate-700);
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    .form-actions {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .enquiry-confirmation {
+      display: none;
+      background: var(--blue-50);
+      border: 1.5px solid var(--blue-500);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      color: var(--blue-900);
+      margin-top: 14px;
+    }
+
+    .enquiry-confirmation.show {
+      display: block;
+    }
+
+    .enquiry-confirmation h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--blue-800);
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--blue-900);
+      color: var(--white);
+      border: 1px solid rgba(124, 203, 245, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .about-grid,
+      .contact-enquiry-layout {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .home-brands-grid,
+      .secondary-brands-grid,
+      .trust-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .header-nav-bar {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .utility-highlights {
+        display: none;
+      }
+      .header-top-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .header-search-wrap {
+        order: 3;
+        flex: 1 0 100%;
+        max-width: none;
+      }
+      .quick-entries,
+      .category-grid,
+      .home-brands-grid,
+      .about-pillars,
+      .main-brands-grid,
+      .secondary-brands-grid,
+      .product-grid,
+      .promo-grid,
+      .events-grid,
+      .trust-grid,
+      .contact-grid,
+      .contact-channels,
+      .footer-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .catalog-search-input {
+        min-width: 0;
+        width: 100%;
+      }
+      .hero {
+        padding: 32px 0 28px;
+      }
+      .hero-search-form {
+        flex-direction: column;
+      }
+      .enquiry-trigger span.btn-label {
+        display: none;
+      }
+      .custom-sku-form {
+        justify-content: stretch;
+      }
+      .custom-sku-form input,
+      .custom-sku-form select,
+      .custom-sku-form button {
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Prototype Concept Notice -->
+  <div class="proto-banner" role="region" aria-label="Prototype notice">
+    <div class="container proto-banner-inner">
+      <div class="proto-text">
+        <span class="proto-pill">PROTOTYPE CONCEPT</span>
+        <span>Multi-page redesign demonstration for <strong>Bio-Station Limited</strong> (bio-station.net). Sample catalog items, placeholder 2026 dates &amp; cross-page enquiry cart shown for UX evaluation &mdash; no prices listed.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Utility Contact Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-highlights">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ccbf5" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Serving Hong Kong Research Since 2010
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ccbf5" stroke-width="2.2" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          Local Cold-Chain Stock (Fo Tan, N.T.)
+        </span>
+      </div>
+      <div class="utility-contacts">
+        <a class="utility-link" href="tel:+85235650223" aria-label="Call Bio-Station Limited">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +852-3565 0223
+        </a>
+        <a class="utility-link wa-pill" href="https://wa.me/85235650223?text=Hello%20Bio-Station%20Limited%2C%20I%20would%20like%20to%20request%20a%20quotation." target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+        <a class="utility-link" href="mailto:sales@bio-station.net">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          sales@bio-station.net
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top-row">
+        <a href="index.html" class="brand-logo" aria-label="Bio-Station Limited Home">
+          <img class="brand-logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAABFCAYAAACse5h3AAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAD+JaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzA2NyA3OS4xNTc3NDcsIDIwMTUvMDMvMzAtMjM6NDA6NDIgICAgICAgICI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgICAgICAgICB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgICAgICAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgICAgICAgICB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpNb2RpZnlEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNb2RpZnlEYXRlPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8eG1wOkNyZWF0ZURhdGU+MjAxNy0wNi0xNVQxOTowNzo1MyswODowMDwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6TWV0YWRhdGFEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNZXRhZGF0YURhdGU+CiAgICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2UvcG5nPC9kYzpmb3JtYXQ+CiAgICAgICAgIDxwaG90b3Nob3A6Q29sb3JNb2RlPjM8L3Bob3Rvc2hvcDpDb2xvck1vZGU+CiAgICAgICAgIDx4bXBNTTpJbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC94bXBNTTpJbnN0YW5jZUlEPgogICAgICAgICA8eG1wTU06RG9jdW1lbnRJRD5hZG9iZTpkb2NpZDpwaG90b3Nob3A6MmZkMWY5ZTAtODYzYi0xMWU3LWI3NDYtYWQ5ZGJkMDk1ZWQ2PC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwvc3RFdnQ6c29mdHdhcmVBZ2VudD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmNoYW5nZWQ+Lzwvc3RFdnQ6Y2hhbmdlZD4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPmNvbnZlcnRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5mcm9tIGltYWdlL2pwZWcgdG8gaW1hZ2UvcG5nPC9zdEV2dDpwYXJhbWV0ZXJzPgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+ZGVyaXZlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5jb252ZXJ0ZWQgZnJvbSBpbWFnZS9qcGVnIHRvIGltYWdlL3BuZzwvc3RFdnQ6cGFyYW1ldGVycz4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPnNhdmVkPC9zdEV2dDphY3Rpb24+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDppbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC9zdEV2dDppbnN0YW5jZUlEPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6d2hlbj4yMDE3LTA4LTIxVDE0OjM3OjM4KzA4OjAwPC9zdEV2dDp3aGVuPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6c29mdHdhcmVBZ2VudD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNSAoV2luZG93cyk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpjaGFuZ2VkPi88L3N0RXZ0OmNoYW5nZWQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwveG1wTU06SGlzdG9yeT4KICAgICAgICAgPHhtcE1NOkRlcml2ZWRGcm9tIHJkZjpwYXJzZVR5cGU9IlJlc291cmNlIj4KICAgICAgICAgICAgPHN0UmVmOmluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0UmVmOmluc3RhbmNlSUQ+CiAgICAgICAgICAgIDxzdFJlZjpkb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpkb2N1bWVudElEPgogICAgICAgICAgICA8c3RSZWY6b3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpvcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDwveG1wTU06RGVyaXZlZEZyb20+CiAgICAgICAgIDx0aWZmOkltYWdlV2lkdGg+MTAyNDwvdGlmZjpJbWFnZVdpZHRoPgogICAgICAgICA8dGlmZjpJbWFnZUxlbmd0aD43Njg8L3RpZmY6SW1hZ2VMZW5ndGg+CiAgICAgICAgIDx0aWZmOkJpdHNQZXJTYW1wbGU+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjg8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT44PC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+ODwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwvdGlmZjpCaXRzUGVyU2FtcGxlPgogICAgICAgICA8dGlmZjpQaG90b21ldHJpY0ludGVycHJldGF0aW9uPjI8L3RpZmY6UGhvdG9tZXRyaWNJbnRlcnByZXRhdGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6U2FtcGxlc1BlclBpeGVsPjM8L3RpZmY6U2FtcGxlc1BlclBpeGVsPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8ZXhpZjpFeGlmVmVyc2lvbj4wMjIxPC9leGlmOkV4aWZWZXJzaW9uPgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xMDI0PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjc2ODwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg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" alt="Bio-Station Limited" width="260" height="69">
+          <span class="brand-proto-tag">Prototype</span>
+        </a>
+
+        <!-- Header Catalog / Keyword Search -->
+        <div class="header-search-wrap" id="headerSearchWrap">
+          <form class="search-input-box" id="headerSearchForm" role="search" aria-label="Header catalog search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4a607d" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="headerSearchInput" placeholder="Search Cat. No. (RR036A, AC027PM) or keyword..." autocomplete="off" aria-label="Search catalog number or keyword">
+            <button type="submit" class="search-submit-btn">Search</button>
+          </form>
+          <div class="search-dropdown" id="headerSearchDropdown" role="region" aria-live="polite" aria-label="Header search results"></div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="enquiry-trigger" id="openEnquiryBtn" aria-label="Open Enquiry Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+            <span class="btn-label">Enquiry List</span>
+            <span class="cart-count-badge" id="headerCartCount">0</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div class="mobile-nav-panel" id="mobileNavPanel">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="brands.html">Main Brands</a>
+          <a href="products.html">Product Search</a>
+          <a href="promotions.html">Promotions</a>
+          <a href="events.html" class="active" aria-current="page">Recent Events</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Desktop Multi-Page Navigation Bar -->
+    <div class="header-nav-bar">
+      <div class="container">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="brands.html">Main Brands</a></li>
+          <li><a href="products.html">Product Search</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
+          <li><a href="events.html" class="active" aria-current="page">Recent Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Subpage Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Recent Events</span>
+          </nav>
+          <h1>Recent Events &amp; Lab Briefings</h1>
+          <p>Highlights of Hong Kong research workshops, vendor showcases, and supplier technical sessions. Cards below are <strong>clearly labeled dated placeholders</strong> ready to be populated with verified Bio-Station event records.</p>
+        </div>
+        <a class="btn-white" href="contact.html#enquiry-form">Request a Lab Seminar &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Dated Placeholder Event Cards -->
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Seminars, Exhibitions &amp; Technical Workshops</span>
+            <h2 class="section-title">2026 Event Highlights (Placeholder Records)</h2>
+            <p class="section-desc">Illustrative Hong Kong technical exchange sessions aligned with our core partner brands.</p>
+          </div>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-card">
+            <div>
+              <div class="event-top">
+                <span class="event-date-pill">2026-11-18</span>
+                <span class="event-placeholder-pill">Placeholder Event</span>
+              </div>
+              <h3>Hong Kong RT-qPCR &amp; Molecular Workflow Seminar</h3>
+              <p>Illustrative technical session covering cDNA synthesis optimization, primer efficiency troubleshooting, and cold-chain enzyme handling with Takara molecular biology applications.</p>
+            </div>
+            <div>
+              <div class="event-meta">
+                <span>Location: Hong Kong (Placeholder)</span>
+                <span>Format: Technical Workshop</span>
+              </div>
+              <a class="btn-outline" style="width:100%; margin-top:12px;" href="products.html?brand=Takara">Browse Takara Products &rarr;</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div>
+              <div class="event-top">
+                <span class="event-date-pill">2026-10-22</span>
+                <span class="event-placeholder-pill">Placeholder Event</span>
+              </div>
+              <h3>Recombinant Antibody Validation &amp; WB/IHC Exchange</h3>
+              <p>Illustrative researcher briefing highlighting knockout-validated antibody selection, multiplex immunofluorescence controls, and Abcam &amp; ABclonal product updates.</p>
+            </div>
+            <div>
+              <div class="event-meta">
+                <span>Location: Hong Kong (Placeholder)</span>
+                <span>Format: Lab Briefing</span>
+              </div>
+              <a class="btn-outline" style="width:100%; margin-top:12px;" href="brands.html">Explore Abcam &amp; ABclonal &rarr;</a>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div>
+              <div class="event-top">
+                <span class="event-date-pill">2026-09-10</span>
+                <span class="event-placeholder-pill">Placeholder Event</span>
+              </div>
+              <h3>Small-Molecule Screening &amp; Cold-Chain Logistics Showcase</h3>
+              <p>Illustrative biomedical vendor day introducing MCE bioactive compound libraries, lysis buffer workflows, and local Fo Tan -20&deg;C reagent delivery coordination.</p>
+            </div>
+            <div>
+              <div class="event-meta">
+                <span>Location: Hong Kong (Placeholder)</span>
+                <span>Format: Vendor Showcase</span>
+              </div>
+              <a class="btn-outline" style="width:100%; margin-top:12px;" href="products.html?brand=MCE">Browse MCE Products &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Collaboration CTA -->
+    <section class="band tint">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Coordinate a Technical Briefing for Your Hong Kong Lab</h2>
+            <p>Interested in supplier technical sessions, product selection briefings, or campus vendor days covering Abcam, MCE, Takara, or ABclonal? Contact our Hong Kong team.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn-white" href="contact.html#enquiry-form">Contact Events &amp; Sales Desk &rarr;</a>
+            <a class="btn-accent" href="promotions.html">View Current Promotions &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo-badge" aria-label="Bio-Station Limited Home">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAABFCAYAAACse5h3AAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAD+JaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzA2NyA3OS4xNTc3NDcsIDIwMTUvMDMvMzAtMjM6NDA6NDIgICAgICAgICI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgICAgICAgICB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgICAgICAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgICAgICAgICB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpNb2RpZnlEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNb2RpZnlEYXRlPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8eG1wOkNyZWF0ZURhdGU+MjAxNy0wNi0xNVQxOTowNzo1MyswODowMDwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6TWV0YWRhdGFEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNZXRhZGF0YURhdGU+CiAgICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2UvcG5nPC9kYzpmb3JtYXQ+CiAgICAgICAgIDxwaG90b3Nob3A6Q29sb3JNb2RlPjM8L3Bob3Rvc2hvcDpDb2xvck1vZGU+CiAgICAgICAgIDx4bXBNTTpJbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC94bXBNTTpJbnN0YW5jZUlEPgogICAgICAgICA8eG1wTU06RG9jdW1lbnRJRD5hZG9iZTpkb2NpZDpwaG90b3Nob3A6MmZkMWY5ZTAtODYzYi0xMWU3LWI3NDYtYWQ5ZGJkMDk1ZWQ2PC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwvc3RFdnQ6c29mdHdhcmVBZ2VudD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmNoYW5nZWQ+Lzwvc3RFdnQ6Y2hhbmdlZD4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPmNvbnZlcnRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5mcm9tIGltYWdlL2pwZWcgdG8gaW1hZ2UvcG5nPC9zdEV2dDpwYXJhbWV0ZXJzPgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+ZGVyaXZlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5jb252ZXJ0ZWQgZnJvbSBpbWFnZS9qcGVnIHRvIGltYWdlL3BuZzwvc3RFdnQ6cGFyYW1ldGVycz4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPnNhdmVkPC9zdEV2dDphY3Rpb24+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDppbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC9zdEV2dDppbnN0YW5jZUlEPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6d2hlbj4yMDE3LTA4LTIxVDE0OjM3OjM4KzA4OjAwPC9zdEV2dDp3aGVuPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6c29mdHdhcmVBZ2VudD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNSAoV2luZG93cyk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpjaGFuZ2VkPi88L3N0RXZ0OmNoYW5nZWQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwveG1wTU06SGlzdG9yeT4KICAgICAgICAgPHhtcE1NOkRlcml2ZWRGcm9tIHJkZjpwYXJzZVR5cGU9IlJlc291cmNlIj4KICAgICAgICAgICAgPHN0UmVmOmluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0UmVmOmluc3RhbmNlSUQ+CiAgICAgICAgICAgIDxzdFJlZjpkb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpkb2N1bWVudElEPgogICAgICAgICAgICA8c3RSZWY6b3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpvcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDwveG1wTU06RGVyaXZlZEZyb20+CiAgICAgICAgIDx0aWZmOkltYWdlV2lkdGg+MTAyNDwvdGlmZjpJbWFnZVdpZHRoPgogICAgICAgICA8dGlmZjpJbWFnZUxlbmd0aD43Njg8L3RpZmY6SW1hZ2VMZW5ndGg+CiAgICAgICAgIDx0aWZmOkJpdHNQZXJTYW1wbGU+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjg8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT44PC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+ODwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwvdGlmZjpCaXRzUGVyU2FtcGxlPgogICAgICAgICA8dGlmZjpQaG90b21ldHJpY0ludGVycHJldGF0aW9uPjI8L3RpZmY6UGhvdG9tZXRyaWNJbnRlcnByZXRhdGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6U2FtcGxlc1BlclBpeGVsPjM8L3RpZmY6U2FtcGxlc1BlclBpeGVsPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8ZXhpZjpFeGlmVmVyc2lvbj4wMjIxPC9leGlmOkV4aWZWZXJzaW9uPgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xMDI0PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjc2ODwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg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" alt="Bio-Station Limited" width="260" height="69">
+          </a>
+          <p style="margin:0 0 12px; color:#b8d7f5; line-height:1.6;">
+            Hong Kong life-science distributor supplying reagents, laboratory consumables, and benchtop instruments to universities, hospitals, and research laboratories since 2010.
+          </p>
+          <span class="proto-pill" style="background:var(--blue-500);">PROTOTYPE CONCEPT</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Site Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="brands.html">Main Brands</a></li>
+            <li><a href="products.html">Product Search</a></li>
+            <li><a href="promotions.html">Promotions</a></li>
+            <li><a href="events.html">Recent Events</a></li>
+            <li><a href="contact.html">Contact &amp; Enquiry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Main Brands</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?brand=Abcam">Abcam</a></li>
+            <li><a href="products.html?brand=MCE">MCE (MedChemExpress)</a></li>
+            <li><a href="products.html?brand=Takara">Takara (Takara Bio)</a></li>
+            <li><a href="products.html?brand=ABclonal">ABclonal</a></li>
+            <li><a href="brands.html">View All Partner Brands</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hong Kong Contact</h4>
+          <ul class="footer-links">
+            <li>Tel / WhatsApp: <a href="tel:+85235650223">+852-3565 0223</a></li>
+            <li>Sales: <a href="mailto:sales@bio-station.net">sales@bio-station.net</a></li>
+            <li>Support: <a href="mailto:cs@bio-station.net">cs@bio-station.net</a></li>
+            <li style="color:#9ec5e8;">Flat 6, 11/F, Hopeful Factory Centre, No. 10-16 Wo Shing Street, Fo Tan, N.T., Hong Kong</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bio-Station Limited. All rights reserved.</span>
+        <span>Multi-Page Redesign Prototype Concept &mdash; Self-contained static demo; sample catalog stock &amp; 2026 campaign dates are illustrative and exclude pricing.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Enquiry Cart & Prefilled Form Drawer (Synced across pages via localStorage) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="enquiry-drawer" id="enquiryDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 id="drawerTitle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7ccbf5" stroke-width="2.2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        Quotation Enquiry List (<span id="drawerItemCount">0</span>)
+      </h2>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close enquiry drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="response-time-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004ea2" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div>
+          <strong>Quote Response-Time Note:</strong> Our Hong Kong sales team replies with a formal quotation within <strong>1 business day</strong> (Mon&ndash;Fri, 09:00&ndash;18:00 HKT). Need urgent HK stock confirmation? Call <strong>+852-3565 0223</strong> or use WhatsApp.
+        </div>
+      </div>
+
+      <div class="cart-list-head">
+        <h3>Selected Items for Quotation</h3>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <a href="products.html" class="text-btn">Browse Catalog</a>
+          <button type="button" class="text-btn" id="clearCartBtn" style="display:none;">Clear all</button>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <hr class="drawer-divider">
+
+      <form class="enquiry-form" id="enquiryForm" novalidate>
+        <h3>Enquiry &amp; Quotation Request Form</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="eqName">Full Name *</label>
+            <input type="text" id="eqName" name="name" placeholder="Dr. / Mr. / Ms." required>
+          </div>
+          <div class="form-field">
+            <label for="eqInstitution">Institution / Lab *</label>
+            <input type="text" id="eqInstitution" name="institution" placeholder="University / Hospital / Biotech Lab" required>
+          </div>
+          <div class="form-field">
+            <label for="eqEmail">Work Email *</label>
+            <input type="email" id="eqEmail" name="email" placeholder="name@institution.edu.hk" required>
+          </div>
+          <div class="form-field">
+            <label for="eqPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="eqPhone" name="phone" placeholder="+852 XXXX XXXX" required>
+          </div>
+          <div class="form-field">
+            <label for="eqDepartment">Department / PI (Optional)</label>
+            <input type="text" id="eqDepartment" name="department" placeholder="e.g. Biomedical Sciences">
+          </div>
+          <div class="form-field">
+            <label for="eqUrgency">Quotation Priority</label>
+            <select id="eqUrgency" name="urgency">
+              <option value="Standard Formal Quotation (1 Business Day)">Standard Formal Quotation (1 Business Day)</option>
+              <option value="Urgent — Check HK Local Cold-Chain Stock">Urgent &mdash; Check HK Local Cold-Chain Stock</option>
+              <option value="Institutional Tender / Multi-Pack Quote">Institutional Tender / Multi-Pack Quote</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="eqPrefilledItems">Prefilled Enquiry Items (Auto-updated from Cart)</label>
+            <textarea id="eqPrefilledItems" class="prefilled-summary" readonly></textarea>
+          </div>
+          <div class="form-field full">
+            <label for="eqNotes">Additional Catalog Numbers or Notes (Optional)</label>
+            <textarea id="eqNotes" rows="2" placeholder="Specify preferred pack size, cold-chain receiving hours, or extra catalog numbers..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" style="width:100%;">Submit Quotation Enquiry (Prototype Demo)</button>
+          <a class="btn-outline" style="width:100%;" id="drawerWhatsappLink" href="https://wa.me/85235650223" target="_blank" rel="noopener noreferrer">
+            Or Send Current List via WhatsApp (+852-3565 0223)
+          </a>
+          <a class="btn-outline" style="width:100%;" href="contact.html#enquiry-form">
+            Open Full Contact &amp; Enquiry Page &rarr;
+          </a>
+        </div>
+      </form>
+
+      <div class="enquiry-confirmation" id="enquiryConfirmation" role="status" aria-live="polite">
+        <h4>Prototype Enquiry Prepared (<span id="confirmRefId"></span>)</h4>
+        <p style="margin:0; font-size:0.83rem;">
+          This offline prototype does not transmit to a live server. Use the actions below to copy your formatted quotation summary or open a prefilled email to <strong>sales@bio-station.net</strong>.
+        </p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-navy" id="copySummaryBtn">Copy Enquiry Summary</button>
+          <a class="btn-outline" id="mailtoDraftBtn" href="mailto:sales@bio-station.net">Open Email Draft</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CURRENT_PAGE = "events";
+      const STORAGE_KEY = "biostation_proto_cart_v1";
+
+      /* Embedded sample catalog:
+         - Real reference catalog numbers: Takara RR036A & ABclonal AC027PM.
+         - Additional entries across Abcam, Bioss, MCE, Corning, Merck, Biotium are clearly labeled sample SKUs.
+         - Zero prices and zero invented client names. */
+      const PRODUCTS = [
+        {
+                "id": "takara-rr036a",
+                "catalogNo": "RR036A",
+                "brand": "Takara",
+                "category": "Reagents",
+                "name": "PrimeScript\u2122 RT Master Mix (Perfect Real Time)",
+                "description": "5X all-in-one reverse transcription master mix optimized for rapid, high-efficiency cDNA synthesis in real-time PCR workflows.",
+                "size": "200 rxns",
+                "storage": "-20\u00b0C",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": true,
+                "keywords": "qpcr rt-pcr cdna reverse transcription master mix primescript molecular biology"
+        },
+        {
+                "id": "abclonal-ac027pm",
+                "catalogNo": "AC027PM",
+                "brand": "ABclonal",
+                "category": "Reagents",
+                "name": "GAPDH Rabbit PolymAb\u00ae",
+                "description": "Recombinant rabbit PolymAb\u00ae primary antibody for dependable Western blot and immunoassay loading control validation.",
+                "size": "100 \u00b5L",
+                "storage": "-20\u00b0C",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 Cold-Chain",
+                "isRealRef": true,
+                "keywords": "antibody western blot wb loading control gapdh rabbit polymab recombinant"
+        },
+        {
+                "id": "abcam-sample-01",
+                "catalogNo": "ABC-SAMPLE-01",
+                "brand": "Abcam",
+                "category": "Reagents",
+                "name": "Recombinant Anti-Beta-Actin Rabbit Monoclonal Antibody (Sample)",
+                "description": "Illustrative prototype catalog entry representing validated recombinant antibodies for WB, IHC-P, and ICC/IF applications.",
+                "size": "100 \u00b5L",
+                "storage": "-20\u00b0C",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "antibody recombinant monoclonal ihc wb if cytoskeleton"
+        },
+        {
+                "id": "bioss-sample-02",
+                "catalogNo": "BSS-SAMPLE-02",
+                "brand": "Bioss",
+                "category": "Reagents",
+                "name": "Alexa Fluor\u00ae-Conjugated Secondary Antibody Panel (Sample)",
+                "description": "Illustrative prototype entry for fluorophore-conjugated antibodies supporting multicolor immunofluorescence and flow cytometry.",
+                "size": "100 \u00b5L",
+                "storage": "2\u20138\u00b0C",
+                "stockStatus": "indent",
+                "stockLabel": "Indent \u00b7 5\u20137 Business Days",
+                "isRealRef": false,
+                "keywords": "antibody conjugated immunofluorescence flow cytometry facs secondary"
+        },
+        {
+                "id": "mce-sample-03",
+                "catalogNo": "MCE-SAMPLE-03",
+                "brand": "MCE",
+                "category": "Reagents",
+                "name": "Protease & Phosphatase Inhibitor Cocktail, 100X in DMSO (Sample)",
+                "description": "Illustrative MedChemExpress sample item for cell lysis protein preservation and signaling pathway research.",
+                "size": "1 mL",
+                "storage": "-20\u00b0C",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "inhibitor cocktail protease phosphatase medchemexpress protein extraction dmso"
+        },
+        {
+                "id": "biotium-sample-04",
+                "catalogNo": "BTM-SAMPLE-04",
+                "brand": "Biotium",
+                "category": "Reagents",
+                "name": "GelRed\u00ae Nucleic Acid Gel Stain, 10,000X in Water (Sample)",
+                "description": "Illustrative prototype entry for sensitive, safer fluorescent DNA/RNA agarose gel staining workflows.",
+                "size": "0.5 mL",
+                "storage": "Room Temp",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "dye fluorescent stain dna rna gelred agarose electrophoresis"
+        },
+        {
+                "id": "merck-sample-05",
+                "catalogNo": "MRK-SAMPLE-05",
+                "brand": "Merck",
+                "category": "Reagents",
+                "name": "Molecular Biology Grade PBS Buffer Concentrate, 10X (Sample)",
+                "description": "Illustrative biochemical buffer entry tested DNase/RNase-free for cell washing and immunoassay preparation.",
+                "size": "1 L",
+                "storage": "Room Temp",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "buffer pbs biochemical reagent molecular biology grade sterile"
+        },
+        {
+                "id": "corning-sample-06",
+                "catalogNo": "COR-SAMPLE-06",
+                "brand": "Corning",
+                "category": "Consumables",
+                "name": "TC-Treated 6-Well Clear Flat-Bottom Cell Culture Plates (Sample)",
+                "description": "Illustrative sterile tissue-culture treated polystyrene multiwell plates, individually wrapped with low-evaporation lids.",
+                "size": "Case of 50",
+                "storage": "Room Temp",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "cell culture plate 6-well tissue culture sterile plasticware labware"
+        },
+        {
+                "id": "merck-sample-07",
+                "catalogNo": "MRK-SAMPLE-07",
+                "brand": "Merck",
+                "category": "Consumables",
+                "name": "0.22 \u00b5m PES Syringe Filter Units, Sterile (Sample)",
+                "description": "Illustrative low protein-binding polyethersulfone membrane syringe filters for cell culture media and buffer sterilization.",
+                "size": "Pack of 50",
+                "storage": "Room Temp",
+                "stockStatus": "in-stock",
+                "stockLabel": "HK Local Stock \u00b7 1\u20132 Days",
+                "isRealRef": false,
+                "keywords": "filter filtration 0.22um sterile syringe pes media consumables"
+        },
+        {
+                "id": "corning-sample-08",
+                "catalogNo": "COR-SAMPLE-08",
+                "brand": "Corning",
+                "category": "Consumables",
+                "name": "Low-Retention Filter Pipette Tips, 200 \u00b5L Sterile Racked (Sample)",
+                "description": "Illustrative RNase/DNase-free aerosol barrier pipette tips engineered for precision molecular biology liquid handling.",
+                "size": "10 Racks (960 tips)",
+                "storage": "Room Temp",
+                "stockStatus": "indent",
+                "stockLabel": "Indent \u00b7 5\u20137 Business Days",
+                "isRealRef": false,
+                "keywords": "pipette tips filter barrier sterile consumables liquid handling"
+        },
+        {
+                "id": "inst-sample-09",
+                "catalogNo": "BSI-SAMPLE-09",
+                "brand": "Corning",
+                "category": "Instruments",
+                "name": "Benchtop High-Speed Microcentrifuge, 24-Place Rotor (Sample)",
+                "description": "Illustrative compact laboratory microcentrifuge for 1.5/2.0 mL tubes with digital speed control and quiet cooling airflow.",
+                "size": "1 Unit (230V HK Plug)",
+                "storage": "Benchtop",
+                "stockStatus": "indent",
+                "stockLabel": "Indent \u00b7 1\u20132 Weeks",
+                "isRealRef": false,
+                "keywords": "instrument centrifuge microcentrifuge equipment benchtop rotor"
+        },
+        {
+                "id": "inst-sample-10",
+                "catalogNo": "BSI-SAMPLE-10",
+                "brand": "Biotium",
+                "category": "Instruments",
+                "name": "Compact Blue/Green LED Gel Documentation Transilluminator (Sample)",
+                "description": "Illustrative UV-free LED gel viewer compatible with safe nucleic acid stains for routine DNA/RNA gel inspection.",
+                "size": "1 Unit (230V HK Plug)",
+                "storage": "Benchtop",
+                "stockStatus": "indent",
+                "stockLabel": "Indent \u00b7 2\u20133 Weeks",
+                "isRealRef": false,
+                "keywords": "instrument imaging gel documentation transilluminator led equipment"
+        }
+];
+
+      const state = {
+        category: "All",
+        brand: "All",
+        inStockOnly: false,
+        searchQuery: "",
+        cart: []
+      };
+
+      /* Shared DOM References */
+      const headerSearchInput = document.getElementById("headerSearchInput");
+      const headerSearchForm = document.getElementById("headerSearchForm");
+      const headerSearchDropdown = document.getElementById("headerSearchDropdown");
+      const headerSearchWrap = document.getElementById("headerSearchWrap");
+
+      const headerCartCount = document.getElementById("headerCartCount");
+      const drawerItemCount = document.getElementById("drawerItemCount");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const enquiryDrawer = document.getElementById("enquiryDrawer");
+      const cartItemsContainer = document.getElementById("cartItemsContainer");
+      const clearCartBtn = document.getElementById("clearCartBtn");
+      const eqPrefilledItems = document.getElementById("eqPrefilledItems");
+      const drawerWhatsappLink = document.getElementById("drawerWhatsappLink");
+      const enquiryForm = document.getElementById("enquiryForm");
+      const enquiryConfirmation = document.getElementById("enquiryConfirmation");
+      const confirmRefId = document.getElementById("confirmRefId");
+      const copySummaryBtn = document.getElementById("copySummaryBtn");
+      const mailtoDraftBtn = document.getElementById("mailtoDraftBtn");
+      const toastEl = document.getElementById("toastEl");
+
+      /* Optional Page-Specific DOM References */
+      const heroSearchInput = document.getElementById("heroSearchInput");
+      const heroSearchForm = document.getElementById("heroSearchForm");
+      const heroLiveResults = document.getElementById("heroLiveResults");
+
+      const productGrid = document.getElementById("productGrid");
+      const catalogSearchInput = document.getElementById("catalogSearchInput");
+      const catalogResultCount = document.getElementById("catalogResultCount");
+      const clearAllFiltersBtn = document.getElementById("clearAllFiltersBtn");
+      const brandFilterSelect = document.getElementById("brandFilterSelect");
+      const inStockOnlyToggle = document.getElementById("inStockOnlyToggle");
+      const customSkuForm = document.getElementById("customSkuForm");
+
+      const pageCartItemsContainer = document.getElementById("pageCartItemsContainer");
+      const pageCartCount = document.getElementById("pageCartCount");
+      const pageClearCartBtn = document.getElementById("pageClearCartBtn");
+      const contactEnquiryForm = document.getElementById("contactEnquiryForm");
+      const contactPrefilledItems = document.getElementById("contactPrefilledItems");
+      const contactWhatsappLink = document.getElementById("contactWhatsappLink");
+      const contactConfirmation = document.getElementById("contactConfirmation");
+      const contactConfirmRefId = document.getElementById("contactConfirmRefId");
+      const contactCopySummaryBtn = document.getElementById("contactCopySummaryBtn");
+      const contactMailtoDraftBtn = document.getElementById("contactMailtoDraftBtn");
+
+      let lastGeneratedSummary = "";
+      let lastContactSummary = "";
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function loadCart() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+              state.cart = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          /* Ignore storage restrictions */
+        }
+        state.cart = [];
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (err) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function getCartItem(id) {
+        return state.cart.find(function (item) { return item.id === id; });
+      }
+
+      function getTotalCartUnits() {
+        return state.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      }
+
+      function searchProducts(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [];
+        return PRODUCTS.filter(function (p) {
+          const haystack = [
+            p.catalogNo,
+            p.brand,
+            p.category,
+            p.name,
+            p.description,
+            p.size,
+            p.stockLabel,
+            p.keywords
+          ].join(" ").toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function getFilteredProducts() {
+        return PRODUCTS.filter(function (p) {
+          if (state.category !== "All" && p.category !== state.category) return false;
+          if (state.brand !== "All" && p.brand !== state.brand) return false;
+          if (state.inStockOnly && p.stockStatus !== "in-stock") return false;
+          if (state.searchQuery.trim()) {
+            const q = state.searchQuery.trim().toLowerCase();
+            const haystack = [
+              p.catalogNo,
+              p.brand,
+              p.category,
+              p.name,
+              p.description,
+              p.keywords
+            ].join(" ").toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function buildPrefilledItemsText() {
+        if (state.cart.length === 0) {
+          return "(No catalog items added yet — browse Product Search or enter catalog numbers in Notes below.)";
+        }
+        return state.cart.map(function (item, idx) {
+          return (idx + 1) + ". [" + item.brand + "] Cat. No.: " + item.catalogNo +
+            " | " + item.name + " | Size: " + item.size + " | Qty: " + item.qty;
+        }).join("\n");
+      }
+
+      function buildCartItemsMarkup() {
+        if (!state.cart.length) {
+          return (
+            '<div class="empty-cart-box">' +
+              'Your enquiry list is currently empty.<br>' +
+              'Add one or more catalog items (e.g. <strong>Takara RR036A</strong>, <strong>ABclonal AC027PM</strong>) from <a href="products.html" style="color:var(--blue-800); font-weight:700; text-decoration:underline;">Product Search</a> to prefill your quotation request.' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="cart-items-list">' +
+          state.cart.map(function (item) {
+            return (
+              '<div class="cart-item">' +
+                '<div class="cart-item-info">' +
+                  '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                    '<span class="sku-tag" style="font-size:0.72rem;">' + escapeHtml(item.catalogNo) + '</span>' +
+                    '<span class="brand-badge" style="font-size:0.7rem;">' + escapeHtml(item.brand) + '</span>' +
+                  '</div>' +
+                  '<div class="cart-item-title">' + escapeHtml(item.name) + '</div>' +
+                  '<div class="cart-item-meta">Size: ' + escapeHtml(item.size) + ' &middot; ' + escapeHtml(item.stockLabel) + '</div>' +
+                '</div>' +
+                '<div class="qty-controls">' +
+                  '<button type="button" class="qty-btn" data-qty-dec="' + escapeHtml(item.id) + '" aria-label="Decrease quantity">&minus;</button>' +
+                  '<span class="qty-val">' + item.qty + '</span>' +
+                  '<button type="button" class="qty-btn" data-qty-inc="' + escapeHtml(item.id) + '" aria-label="Increase quantity">+</button>' +
+                  '<button type="button" class="remove-item-btn" data-remove-id="' + escapeHtml(item.id) + '" aria-label="Remove item">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("") +
+          '</div>'
+        );
+      }
+
+      function syncAddButtons() {
+        document.querySelectorAll("[data-add-id]").forEach(function (btn) {
+          const id = btn.getAttribute("data-add-id");
+          const inCart = getCartItem(id);
+          const compact = btn.getAttribute("data-compact-btn") === "1";
+          btn.classList.toggle("in-cart", Boolean(inCart));
+          if (compact) {
+            btn.textContent = inCart ? "Added (" + inCart.qty + ")" : "+ Enquire";
+          } else {
+            btn.textContent = inCart ? "In Enquiry (" + inCart.qty + ") +1" : "+ Add to Enquiry";
+          }
+        });
+      }
+
+      function renderCart() {
+        const totalUnits = getTotalCartUnits();
+        if (headerCartCount) headerCartCount.textContent = String(totalUnits);
+        if (drawerItemCount) drawerItemCount.textContent = String(totalUnits);
+        if (clearCartBtn) clearCartBtn.style.display = state.cart.length ? "inline" : "none";
+
+        const markup = buildCartItemsMarkup();
+        if (cartItemsContainer) cartItemsContainer.innerHTML = markup;
+
+        const prefilledText = buildPrefilledItemsText();
+        if (eqPrefilledItems) eqPrefilledItems.value = prefilledText;
+
+        const waMsg = "Hello Bio-Station Limited, I would like to request a quotation for:\n" + prefilledText;
+        const waHref = "https://wa.me/85235650223?text=" + encodeURIComponent(waMsg);
+        if (drawerWhatsappLink) drawerWhatsappLink.href = waHref;
+
+        /* Sync on-page Contact enquiry section if present */
+        if (pageCartItemsContainer) pageCartItemsContainer.innerHTML = markup;
+        if (pageCartCount) pageCartCount.textContent = String(totalUnits);
+        if (pageClearCartBtn) pageClearCartBtn.style.display = state.cart.length ? "inline" : "none";
+        if (contactPrefilledItems) contactPrefilledItems.value = prefilledText;
+        if (contactWhatsappLink) contactWhatsappLink.href = waHref;
+
+        syncAddButtons();
+      }
+
+      function addToCart(product) {
+        const existing = getCartItem(product.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: product.id,
+            catalogNo: product.catalogNo,
+            brand: product.brand,
+            name: product.name,
+            size: product.size,
+            stockLabel: product.stockLabel,
+            qty: 1
+          });
+        }
+        saveCart();
+        renderCart();
+        if (productGrid) renderCatalog();
+        showToast("Added " + product.brand + " " + product.catalogNo + " to Enquiry List");
+      }
+
+      function updateCartQty(id, delta) {
+        const item = getCartItem(id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart = state.cart.filter(function (x) { return x.id !== id; });
+        }
+        saveCart();
+        renderCart();
+        if (productGrid) renderCatalog();
+      }
+
+      function removeCartItem(id) {
+        state.cart = state.cart.filter(function (x) { return x.id !== id; });
+        saveCart();
+        renderCart();
+        if (productGrid) renderCatalog();
+      }
+
+      function addCustomSku(brand, catalogNo, size) {
+        const cleanSku = catalogNo.trim().toUpperCase();
+        if (!cleanSku) return;
+        const customId = "custom-" + brand.toLowerCase().replace(/\s+/g, "-") + "-" + cleanSku.toLowerCase().replace(/[^a-z0-9]/g, "");
+        addToCart({
+          id: customId,
+          catalogNo: cleanSku,
+          brand: brand || "Requested Brand",
+          name: "Custom Catalog Enquiry (" + cleanSku + ")",
+          size: size && size.trim() ? size.trim() : "Confirm Pack Size",
+          stockLabel: "Stock Check on Quote"
+        });
+      }
+
+      function openDrawer() {
+        if (!drawerBackdrop || !enquiryDrawer) return;
+        drawerBackdrop.classList.add("open");
+        enquiryDrawer.classList.add("open");
+        enquiryDrawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        if (!drawerBackdrop || !enquiryDrawer) return;
+        drawerBackdrop.classList.remove("open");
+        enquiryDrawer.classList.remove("open");
+        enquiryDrawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      /* Shared Search Dropdown Markup */
+      function renderSearchResultRows(matches, query) {
+        if (!matches.length) {
+          return (
+            '<div class="sr-empty">' +
+              'No demo catalog match for <strong>' + escapeHtml(query) + '</strong>.<br>' +
+              '<button type="button" class="btn-outline" style="margin-top:8px;" data-add-custom-query="' + escapeHtml(query) + '">+ Add "' + escapeHtml(query) + '" as Custom Enquiry SKU</button>' +
+            '</div>'
+          );
+        }
+        return matches.map(function (p) {
+          const inCart = getCartItem(p.id);
+          return (
+            '<div class="search-result-row">' +
+              '<div>' +
+                '<div class="sr-meta">' +
+                  '<span class="sku-tag">' + escapeHtml(p.catalogNo) + '</span>' +
+                  '<span class="brand-badge">' + escapeHtml(p.brand) + '</span>' +
+                  '<span class="stock-pill ' + p.stockStatus + '" style="padding:2px 8px; font-size:0.7rem;">' + escapeHtml(p.stockLabel) + '</span>' +
+                '</div>' +
+                '<div class="sr-title">' + escapeHtml(p.name) + '</div>' +
+                '<div class="sr-sub">' + escapeHtml(p.category) + ' &middot; Size: ' + escapeHtml(p.size) + ' &middot; Storage: ' + escapeHtml(p.storage) + '</div>' +
+              '</div>' +
+              '<button type="button" class="add-enquiry-btn ' + (inCart ? "in-cart" : "") + '" data-compact-btn="1" data-add-id="' + escapeHtml(p.id) + '">' +
+                (inCart ? "Added (" + inCart.qty + ")" : "+ Enquire") +
+              '</button>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function navigateOrFilterSearch(query) {
+        const q = query.trim();
+        if (CURRENT_PAGE === "products" && productGrid) {
+          state.searchQuery = q;
+          if (catalogSearchInput) catalogSearchInput.value = q;
+          renderCatalog();
+          syncUrlParams();
+          const sec = document.getElementById("catalog-section");
+          if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        } else {
+          const target = q ? "products.html?q=" + encodeURIComponent(q) : "products.html";
+          window.location.href = target;
+        }
+      }
+
+      function updateHeaderDropdown(query) {
+        if (!headerSearchDropdown) return;
+        const q = query.trim();
+        if (!q) {
+          headerSearchDropdown.classList.remove("open");
+          headerSearchDropdown.innerHTML = "";
+          return;
+        }
+        const matches = searchProducts(q);
+        headerSearchDropdown.innerHTML =
+          '<div class="search-dropdown-header">' +
+            '<span>' + matches.length + ' match' + (matches.length === 1 ? "" : "es") + ' for "' + escapeHtml(q) + '"</span>' +
+            '<a class="text-btn" href="products.html?q=' + encodeURIComponent(q) + '" id="jumpCatalogFromHeader">View in Product Search &rarr;</a>' +
+          '</div>' +
+          renderSearchResultRows(matches, q);
+        headerSearchDropdown.classList.add("open");
+
+        const jumpLink = document.getElementById("jumpCatalogFromHeader");
+        if (jumpLink && CURRENT_PAGE === "products") {
+          jumpLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            navigateOrFilterSearch(q);
+            headerSearchDropdown.classList.remove("open");
+          });
+        }
+      }
+
+      function updateHeroLiveResults(query) {
+        if (!heroLiveResults) return;
+        const q = query.trim();
+        if (!q) {
+          heroLiveResults.classList.remove("open");
+          heroLiveResults.innerHTML = "";
+          return;
+        }
+        const matches = searchProducts(q);
+        heroLiveResults.innerHTML =
+          '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:0.8rem; color:var(--slate-600);">' +
+            '<span><strong>' + matches.length + '</strong> demo result' + (matches.length === 1 ? "" : "s") + ' for "<strong>' + escapeHtml(q) + '</strong>"</span>' +
+            '<div style="display:flex; gap:12px;">' +
+              '<a class="text-btn" href="products.html?q=' + encodeURIComponent(q) + '">Open in Product Search &rarr;</a>' +
+              '<button type="button" class="text-btn" id="heroClearResultsBtn">Clear</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-results-list">' + renderSearchResultRows(matches, q) + '</div>';
+        heroLiveResults.classList.add("open");
+
+        const clearBtn = document.getElementById("heroClearResultsBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            if (heroSearchInput) heroSearchInput.value = "";
+            heroLiveResults.classList.remove("open");
+            heroLiveResults.innerHTML = "";
+          });
+        }
+      }
+
+      /* Product Search Page: URL Parameter Preselection & Rendering */
+      function applyUrlParamsToCatalog() {
+        if (CURRENT_PAGE !== "products") return;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawBrand = params.get("brand");
+          const rawCat = params.get("category");
+          const rawQ = params.get("q");
+          const rawStock = params.get("instock");
+
+          if (rawBrand) {
+            const knownBrands = ["Abcam", "MCE", "Takara", "ABclonal", "Bioss", "Corning", "Merck", "Biotium"];
+            const matchedBrand = knownBrands.find(function (b) {
+              return b.toLowerCase() === rawBrand.trim().toLowerCase();
+            });
+            if (matchedBrand) state.brand = matchedBrand;
+          }
+          if (rawCat) {
+            const knownCats = ["Reagents", "Consumables", "Instruments"];
+            const matchedCat = knownCats.find(function (c) {
+              return c.toLowerCase() === rawCat.trim().toLowerCase();
+            });
+            if (matchedCat) state.category = matchedCat;
+          }
+          if (rawQ) {
+            state.searchQuery = rawQ.trim();
+            if (headerSearchInput) headerSearchInput.value = state.searchQuery;
+          }
+          if (rawStock === "1" || rawStock === "true") {
+            state.inStockOnly = true;
+          }
+        } catch (err) {
+          /* Ignore URLSearchParams errors */
+        }
+      }
+
+      function syncUrlParams() {
+        if (CURRENT_PAGE !== "products" || !window.history || !window.history.replaceState) return;
+        try {
+          const params = new URLSearchParams();
+          if (state.brand !== "All") params.set("brand", state.brand);
+          if (state.category !== "All") params.set("category", state.category);
+          if (state.searchQuery.trim()) params.set("q", state.searchQuery.trim());
+          if (state.inStockOnly) params.set("instock", "1");
+          const qs = params.toString();
+          const newUrl = window.location.pathname + (qs ? "?" + qs : "");
+          window.history.replaceState(null, "", newUrl);
+        } catch (err) {
+          /* Ignore history API restrictions in file:// contexts */
+        }
+      }
+
+      function renderCatalog() {
+        if (!productGrid) return;
+        const items = getFilteredProducts();
+        const hasFilters = state.category !== "All" || state.brand !== "All" || state.inStockOnly || state.searchQuery.trim() !== "";
+
+        const parts = [];
+        if (state.category !== "All") parts.push("Category: " + state.category);
+        if (state.brand !== "All") parts.push("Brand: " + state.brand);
+        if (state.inStockOnly) parts.push("HK Local Stock Only");
+        if (state.searchQuery.trim()) parts.push('Search: "' + state.searchQuery.trim() + '"');
+
+        if (catalogResultCount) {
+          catalogResultCount.textContent = "Showing " + items.length + " of " + PRODUCTS.length + " products" + (parts.length ? " (" + parts.join(" · ") + ")" : "");
+        }
+        if (clearAllFiltersBtn) clearAllFiltersBtn.style.display = hasFilters ? "inline" : "none";
+        if (brandFilterSelect) brandFilterSelect.value = state.brand;
+        if (inStockOnlyToggle) inStockOnlyToggle.checked = state.inStockOnly;
+        if (catalogSearchInput && catalogSearchInput.value !== state.searchQuery) {
+          catalogSearchInput.value = state.searchQuery;
+        }
+
+        document.querySelectorAll("[data-cat-tab]").forEach(function (tab) {
+          const active = tab.getAttribute("data-cat-tab") === state.category;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        document.querySelectorAll("[data-brand-chip]").forEach(function (chip) {
+          chip.classList.toggle("active", chip.getAttribute("data-brand-chip") === state.brand);
+        });
+
+        if (!items.length) {
+          productGrid.innerHTML =
+            '<div style="grid-column:1/-1; background:var(--blue-50); border:1.5px dashed var(--blue-200); border-radius:var(--radius-md); padding:28px; text-align:center;">' +
+              '<p style="margin:0 0 10px; font-weight:700; color:var(--blue-900);">No sample products matched your current filter combination.</p>' +
+              '<p style="margin:0 0 14px; font-size:0.86rem; color:var(--slate-600);">Reset filters or use the Custom SKU bar below to request any catalog number.</p>' +
+              '<button type="button" class="btn-outline" id="emptyResetBtn">Reset Filters</button>' +
+            '</div>';
+          const resetBtn = document.getElementById("emptyResetBtn");
+          if (resetBtn) resetBtn.addEventListener("click", resetFilters);
+          return;
+        }
+
+        productGrid.innerHTML = items.map(function (p) {
+          const inCart = getCartItem(p.id);
+          return (
+            '<article class="product-card">' +
+              '<div>' +
+                '<div class="prod-top">' +
+                  '<span class="brand-badge">' + escapeHtml(p.brand) + '</span>' +
+                  '<span class="cat-mini">' + escapeHtml(p.category) + '</span>' +
+                '</div>' +
+                '<div class="sku-line">' +
+                  '<button type="button" class="sku-copy-btn" data-copy-sku="' + escapeHtml(p.catalogNo) + '" title="Copy catalog number">' +
+                    '<span>Cat. ' + escapeHtml(p.catalogNo) + '</span>' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                  '</button>' +
+                  (p.isRealRef
+                    ? '<span class="ref-tag">Ref. Cat. No.</span>'
+                    : '<span class="sample-tag">Sample SKU</span>') +
+                '</div>' +
+                '<h3>' + escapeHtml(p.name) + '</h3>' +
+                '<p class="prod-desc">' + escapeHtml(p.description) + '</p>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="prod-specs">' +
+                  '<div><span>Pack Size</span><strong>' + escapeHtml(p.size) + '</strong></div>' +
+                  '<div><span>Storage</span><strong>' + escapeHtml(p.storage) + '</strong></div>' +
+                '</div>' +
+                '<span class="stock-pill ' + p.stockStatus + '">' +
+                  '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>' +
+                  escapeHtml(p.stockLabel) +
+                '</span>' +
+                '<div class="prod-footer">' +
+                  '<span class="price-note">Price on Quotation</span>' +
+                  '<button type="button" class="add-enquiry-btn ' + (inCart ? "in-cart" : "") + '" data-add-id="' + escapeHtml(p.id) + '">' +
+                    (inCart ? "In Enquiry (" + inCart.qty + ") +1" : "+ Add to Enquiry") +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function resetFilters() {
+        state.category = "All";
+        state.brand = "All";
+        state.inStockOnly = false;
+        state.searchQuery = "";
+        if (headerSearchInput) headerSearchInput.value = "";
+        if (catalogSearchInput) catalogSearchInput.value = "";
+        renderCatalog();
+        syncUrlParams();
+      }
+
+      function prepareEnquirySubmission(fields) {
+        const refId = "BS-DEMO-" + String(Date.now()).slice(-6);
+        const summary = [
+          "Quotation Enquiry Reference: " + refId + " (Prototype Demo)",
+          "Name: " + fields.name,
+          "Institution / Lab: " + fields.institution,
+          fields.department ? "Department / PI: " + fields.department : null,
+          "Email: " + fields.email,
+          "Phone / WhatsApp: " + fields.phone,
+          "Priority: " + fields.urgency,
+          "",
+          "Requested Items:",
+          buildPrefilledItemsText(),
+          fields.notes ? "\nAdditional Notes:\n" + fields.notes : ""
+        ].filter(Boolean).join("\n");
+        return {
+          refId: refId,
+          summary: summary,
+          mailtoHref: "mailto:sales@bio-station.net?subject=" +
+            encodeURIComponent("Quotation Enquiry (" + refId + ") - " + fields.institution) +
+            "&body=" + encodeURIComponent(summary)
+        };
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            showToast("Copy unavailable in this browser context");
+          });
+        } else {
+          showToast("Copy unavailable in this browser context");
+        }
+      }
+
+      /* Global Click Delegation */
+      document.addEventListener("click", function (e) {
+        const addBtn = e.target.closest("[data-add-id]");
+        if (addBtn) {
+          const id = addBtn.getAttribute("data-add-id");
+          const prod = PRODUCTS.find(function (p) { return p.id === id; });
+          if (prod) {
+            addToCart(prod);
+            if (headerSearchInput && headerSearchInput.value.trim()) updateHeaderDropdown(headerSearchInput.value);
+            if (heroSearchInput && heroSearchInput.value.trim()) updateHeroLiveResults(heroSearchInput.value);
+          }
+          return;
+        }
+
+        const promoBtn = e.target.closest("[data-promo-add]");
+        if (promoBtn) {
+          const sku = promoBtn.getAttribute("data-promo-add");
+          const prod = PRODUCTS.find(function (p) { return p.catalogNo === sku; });
+          if (prod) {
+            addToCart(prod);
+            openDrawer();
+          }
+          return;
+        }
+
+        const customQueryBtn = e.target.closest("[data-add-custom-query]");
+        if (customQueryBtn) {
+          const q = customQueryBtn.getAttribute("data-add-custom-query");
+          addCustomSku("Requested Brand", q, "Confirm Size");
+          if (headerSearchDropdown) headerSearchDropdown.classList.remove("open");
+          openDrawer();
+          return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-sku]");
+        if (copyBtn) {
+          const sku = copyBtn.getAttribute("data-copy-sku");
+          copyTextToClipboard(sku, "Copied catalog number: " + sku);
+          return;
+        }
+
+        const decBtn = e.target.closest("[data-qty-dec]");
+        if (decBtn) {
+          updateCartQty(decBtn.getAttribute("data-qty-dec"), -1);
+          return;
+        }
+
+        const incBtn = e.target.closest("[data-qty-inc]");
+        if (incBtn) {
+          updateCartQty(incBtn.getAttribute("data-qty-inc"), 1);
+          return;
+        }
+
+        const remBtn = e.target.closest("[data-remove-id]");
+        if (remBtn) {
+          removeCartItem(remBtn.getAttribute("data-remove-id"));
+          return;
+        }
+
+        if (headerSearchWrap && headerSearchDropdown && !headerSearchWrap.contains(e.target)) {
+          headerSearchDropdown.classList.remove("open");
+        }
+      });
+
+      /* Header Search */
+      if (headerSearchInput) {
+        headerSearchInput.addEventListener("input", function () {
+          updateHeaderDropdown(headerSearchInput.value);
+        });
+        headerSearchInput.addEventListener("focus", function () {
+          if (headerSearchInput.value.trim()) {
+            updateHeaderDropdown(headerSearchInput.value);
+          }
+        });
+      }
+      if (headerSearchForm) {
+        headerSearchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (headerSearchDropdown) headerSearchDropdown.classList.remove("open");
+          navigateOrFilterSearch(headerSearchInput ? headerSearchInput.value : "");
+        });
+      }
+
+      /* Home Hero Search */
+      if (heroSearchInput) {
+        heroSearchInput.addEventListener("input", function () {
+          updateHeroLiveResults(heroSearchInput.value);
+        });
+      }
+      if (heroSearchForm) {
+        heroSearchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const q = heroSearchInput ? heroSearchInput.value.trim() : "";
+          window.location.href = q ? "products.html?q=" + encodeURIComponent(q) : "products.html";
+        });
+      }
+      document.querySelectorAll("[data-quick-search]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const val = chip.getAttribute("data-quick-search");
+          if (heroSearchInput) {
+            heroSearchInput.value = val;
+            updateHeroLiveResults(val);
+          }
+        });
+      });
+
+      /* Product Search Controls */
+      document.querySelectorAll("[data-cat-tab]").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.category = tab.getAttribute("data-cat-tab");
+          renderCatalog();
+          syncUrlParams();
+        });
+      });
+
+      document.querySelectorAll("[data-brand-chip]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const chosen = chip.getAttribute("data-brand-chip");
+          state.brand = state.brand === chosen ? "All" : chosen;
+          renderCatalog();
+          syncUrlParams();
+        });
+      });
+
+      if (catalogSearchInput) {
+        catalogSearchInput.addEventListener("input", function () {
+          state.searchQuery = catalogSearchInput.value;
+          if (headerSearchInput) headerSearchInput.value = state.searchQuery;
+          renderCatalog();
+          syncUrlParams();
+        });
+      }
+
+      if (brandFilterSelect) {
+        brandFilterSelect.addEventListener("change", function () {
+          state.brand = brandFilterSelect.value;
+          renderCatalog();
+          syncUrlParams();
+        });
+      }
+
+      if (inStockOnlyToggle) {
+        inStockOnlyToggle.addEventListener("change", function () {
+          state.inStockOnly = inStockOnlyToggle.checked;
+          renderCatalog();
+          syncUrlParams();
+        });
+      }
+
+      if (clearAllFiltersBtn) {
+        clearAllFiltersBtn.addEventListener("click", resetFilters);
+      }
+
+      if (customSkuForm) {
+        customSkuForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const brandEl = document.getElementById("customSkuBrand");
+          const codeEl = document.getElementById("customSkuCode");
+          const sizeEl = document.getElementById("customSkuSize");
+          if (!codeEl || !codeEl.value.trim()) {
+            if (codeEl) codeEl.focus();
+            return;
+          }
+          addCustomSku(brandEl ? brandEl.value : "Other Brand", codeEl.value, sizeEl ? sizeEl.value : "");
+          codeEl.value = "";
+          if (sizeEl) sizeEl.value = "";
+          openDrawer();
+        });
+      }
+
+      /* Contact Page Quick Custom SKU Form */
+      const contactQuickSkuForm = document.getElementById("contactQuickSkuForm");
+      if (contactQuickSkuForm) {
+        contactQuickSkuForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const b = document.getElementById("cSkuBrand");
+          const c = document.getElementById("cSkuCode");
+          const s = document.getElementById("cSkuSize");
+          if (!c || !c.value.trim()) {
+            if (c) c.focus();
+            return;
+          }
+          addCustomSku(b ? b.value : "Other Brand", c.value, s ? s.value : "");
+          c.value = "";
+          if (s) s.value = "";
+        });
+      }
+
+      /* Drawer Controls */
+      const openEnquiryBtn = document.getElementById("openEnquiryBtn");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      if (openEnquiryBtn) openEnquiryBtn.addEventListener("click", openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+
+      document.querySelectorAll("[data-open-drawer]").forEach(function (el) {
+        el.addEventListener("click", openDrawer);
+      });
+
+      function handleClearCart() {
+        state.cart = [];
+        saveCart();
+        renderCart();
+        if (productGrid) renderCatalog();
+        showToast("Enquiry list cleared");
+      }
+
+      if (clearCartBtn) clearCartBtn.addEventListener("click", handleClearCart);
+      if (pageClearCartBtn) pageClearCartBtn.addEventListener("click", handleClearCart);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeDrawer();
+          if (headerSearchDropdown) headerSearchDropdown.classList.remove("open");
+        }
+      });
+
+      /* Mobile Menu Toggle */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNavPanel = document.getElementById("mobileNavPanel");
+      if (mobileMenuBtn && mobileNavPanel) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isOpen = mobileNavPanel.classList.toggle("open");
+          mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        mobileNavPanel.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileNavPanel.classList.remove("open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* Drawer Enquiry Form Submission */
+      if (enquiryForm) {
+        enquiryForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const fields = {
+            name: document.getElementById("eqName").value.trim(),
+            institution: document.getElementById("eqInstitution").value.trim(),
+            email: document.getElementById("eqEmail").value.trim(),
+            phone: document.getElementById("eqPhone").value.trim(),
+            department: document.getElementById("eqDepartment").value.trim(),
+            urgency: document.getElementById("eqUrgency").value,
+            notes: document.getElementById("eqNotes").value.trim()
+          };
+          if (!fields.name || !fields.institution || !fields.email || !fields.phone) {
+            showToast("Please complete all required (*) fields.");
+            return;
+          }
+          const res = prepareEnquirySubmission(fields);
+          lastGeneratedSummary = res.summary;
+          if (confirmRefId) confirmRefId.textContent = res.refId;
+          if (mailtoDraftBtn) mailtoDraftBtn.href = res.mailtoHref;
+          if (enquiryConfirmation) {
+            enquiryConfirmation.classList.add("show");
+            enquiryConfirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          showToast("Enquiry summary prepared (" + res.refId + ")");
+        });
+      }
+
+      if (copySummaryBtn) {
+        copySummaryBtn.addEventListener("click", function () {
+          copyTextToClipboard(lastGeneratedSummary, "Formatted enquiry summary copied to clipboard");
+        });
+      }
+
+      /* On-Page Contact Enquiry Form Submission */
+      if (contactEnquiryForm) {
+        contactEnquiryForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const fields = {
+            name: document.getElementById("cName").value.trim(),
+            institution: document.getElementById("cInstitution").value.trim(),
+            email: document.getElementById("cEmail").value.trim(),
+            phone: document.getElementById("cPhone").value.trim(),
+            department: document.getElementById("cDepartment").value.trim(),
+            urgency: document.getElementById("cUrgency").value,
+            notes: document.getElementById("cNotes").value.trim()
+          };
+          if (!fields.name || !fields.institution || !fields.email || !fields.phone) {
+            showToast("Please complete all required (*) fields.");
+            return;
+          }
+          const res = prepareEnquirySubmission(fields);
+          lastContactSummary = res.summary;
+          if (contactConfirmRefId) contactConfirmRefId.textContent = res.refId;
+          if (contactMailtoDraftBtn) contactMailtoDraftBtn.href = res.mailtoHref;
+          if (contactConfirmation) {
+            contactConfirmation.classList.add("show");
+            contactConfirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          showToast("Enquiry summary prepared (" + res.refId + ")");
+        });
+      }
+
+      if (contactCopySummaryBtn) {
+        contactCopySummaryBtn.addEventListener("click", function () {
+          copyTextToClipboard(lastContactSummary, "Formatted enquiry summary copied to clipboard");
+        });
+      }
+
+      /* Cross-Tab / Back-Forward Cache Sync */
+      window.addEventListener("storage", function (e) {
+        if (e.key === STORAGE_KEY) {
+          loadCart();
+          renderCart();
+          if (productGrid) renderCatalog();
+        }
+      });
+      window.addEventListener("pageshow", function () {
+        loadCart();
+        renderCart();
+        if (productGrid) renderCatalog();
+      });
+
+      /* Initial Boot */
+      loadCart();
+      applyUrlParamsToCatalog();
+      if (productGrid) renderCatalog();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
