@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio-Station Limited — Style 02: Dark Biotech Lab</title>
+  <meta name="description" content="Bio-Station Limited, Hong Kong life-science distributor supplying reagents, laboratory consumables, and benchtop instruments since 2010. Dark Biotech Lab visual direction.">
+  <!--
+    Design System — Style 02: Dark Biotech Lab
+    Form origin: Fluorescence microscopy darkrooms, cryogenic consoles, and genomics platforms.
+    Color derivation: Abyssal navy-obsidian (#060B14) ground; deep slate modules (#0D1626, #132036);
+    luminous helix cyan (#00B4F0) sampled from logo.png; bio-teal (#2DD4BF) exclusively for Takara HK stock note & active indicators;
+    official logo.png mounted on a crisp white optical plaque for 100% brand legibility.
+    Typography: Geometric technical sans + crisp monospace data readouts.
+  -->
+  <style>
+    :root {
+      --bg: #060b14;
+      --bg-elev: #0c1424;
+      --bg-card: #101b2f;
+      --bg-input: #08101e;
+      --border: rgba(148, 179, 214, 0.18);
+      --border-bright: rgba(0, 180, 240, 0.45);
+      --ink: #eef5ff;
+      --ink-soft: #b8cae0;
+      --ink-muted: #8299b8;
+      --cyan: #00b4f0;
+      --cyan-glow: rgba(0, 180, 240, 0.2);
+      --cobalt: #005bb5;
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.11);
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --max-w: 1240px;
+      --radius: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 45% at 80% 0%, rgba(0, 140, 220, 0.14), transparent 65%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Style Switcher Bar */
+    .style-strip {
+      background: #03070e;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .style-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .style-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .all-styles-link {
+      color: var(--ink);
+      border: 1px solid var(--border-bright);
+      padding: 3px 11px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .all-styles-link:hover {
+      background: var(--cyan);
+      color: #031120;
+    }
+
+    /* Sticky Dark Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 74px;
+    }
+
+    .logo-plaque {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .logo-plaque img {
+      height: 30px;
+      width: auto;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-bar a {
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border-radius: 7px;
+      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-bar a:hover {
+      color: #ffffff;
+      background: rgba(0, 180, 240, 0.14);
+    }
+
+    .nav-toggle {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 12px 24px 20px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu a {
+      display: block;
+      padding: 12px 8px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Section Framing */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 78px;
+    }
+
+    .sec-elev { background: var(--bg-elev); }
+
+    .sec-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .sec-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+
+    .sec-header p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 680px;
+      text-wrap: pretty;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-luminous {
+      background: var(--cyan);
+      color: #031221;
+      box-shadow: 0 0 24px rgba(0, 180, 240, 0.25);
+    }
+
+    .btn-luminous:hover {
+      background: #38ccff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(16, 27, 47, 0.85);
+      color: var(--ink);
+      border-color: var(--border-bright);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 180, 240, 0.15);
+      border-color: var(--cyan);
+    }
+
+    /* Hero — Dark Fluorescence Stage */
+    .hero {
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 180, 240, 0.12);
+      border: 1px solid rgba(0, 180, 240, 0.32);
+      color: #7ee0ff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: var(--ink-soft);
+      max-width: 590px;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-readouts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .readout-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .readout-v {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .helix-panel {
+      background: linear-gradient(160deg, rgba(16, 27, 47, 0.92), rgba(7, 13, 25, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .helix-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .helix-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .helix-panel-foot {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .helix-panel-foot strong {
+      display: block;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Promotions — Dark Light-Table Showcase */
+    .proto-alert {
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .promo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      transition: border-color 0.18s ease;
+    }
+
+    .promo-card:hover { border-color: var(--border-bright); }
+
+    .promo-frame {
+      background: #08101c;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .promo-frame img {
+      max-height: 280px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .promo-info {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expired-pill {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #fde68a;
+      background: var(--amber-bg);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .promo-info h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .promo-printed {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(0, 180, 240, 0.09);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 180, 240, 0.22);
+    }
+
+    .promo-info p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .promo-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      background: rgba(0, 180, 240, 0.14);
+      border: 1px solid rgba(0, 180, 240, 0.42);
+      border-radius: 7px;
+      color: #8ee5ff;
+      font-size: 13.5px;
+      font-weight: 700;
+      align-self: flex-start;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .promo-pdf-btn:hover {
+      background: var(--cyan);
+      color: #031221;
+    }
+
+    /* About Us — Cryogenic Console Band */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin: 0 0 16px;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+      text-wrap: pretty;
+    }
+
+    .about-copy p:first-child {
+      font-size: 17.5px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .telemetry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .telemetry-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #ffffff;
+    }
+
+    .telemetry-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Main Brands — Luminous 2x2 Modules */
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .brand-module {
+      background: linear-gradient(180deg, rgba(19, 32, 54, 0.9), rgba(11, 20, 36, 0.95));
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-module.is-takara { border-top-color: var(--teal); }
+
+    .brand-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-top h3 {
+      margin: 0;
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .brand-domain {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+
+    .brand-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .brand-specs {
+      display: grid;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .brand-specs strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .takara-badge {
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      color: #99f6e4;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Product Search — Command Prompt Bar */
+    .search-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 0 40px rgba(0, 180, 240, 0.08);
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field label span {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .dark-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 179, 214, 0.3);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+
+    .dark-control.mono { font-family: var(--font-mono); }
+
+    .dark-control:focus {
+      border-color: var(--cyan);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--cyan-glow);
+    }
+
+    .search-hint {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .search-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: rgba(0, 180, 240, 0.14);
+      border: 1px solid var(--border-bright);
+      color: #bae6fd;
+      font-size: 13.5px;
+    }
+
+    .search-feedback.visible { display: block; }
+
+    /* News & Events — Dark Gallery Diptych */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .event-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-img-wrap {
+      aspect-ratio: 16 / 10;
+      background: #040810;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .event-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+
+    .event-body h3 {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .event-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .event-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--border-bright);
+      color: #8ee5ff;
+      font-size: 13.5px;
+      font-weight: 700;
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+
+    .event-link:hover {
+      background: var(--cyan);
+      color: #031221;
+    }
+
+    /* Contact & Enquiry Deck */
+    .contact-deck {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .channels-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .channel-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .channel-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .channel-val {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .channel-val a { color: #7ee0ff; }
+    .channel-val a:hover { text-decoration: underline; }
+
+    .enquiry-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .enquiry-panel h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .enquiry-note {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .enquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .full-span { grid-column: 1 / -1; }
+
+    textarea.dark-control { min-height: 98px; resize: vertical; }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .dispatch-result {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-bright);
+    }
+
+    .dispatch-result.visible { display: block; }
+
+    .dispatch-result p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #bae6fd;
+    }
+
+    .dispatch-pre {
+      margin: 0 0 12px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #040811;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #040811;
+      padding: 44px 0 32px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-heading {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .footer-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-nav a:hover { color: #ffffff; }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .footer-bottom a { color: var(--cyan); }
+
+    @media (max-width: 1040px) {
+      .promo-grid { grid-template-columns: 1fr; }
+      .hero-grid, .about-layout, .contact-deck { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 880px) {
+      .nav-bar { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .brands-grid, .events-grid, .search-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .container { padding: 0 16px; }
+      section { padding: 48px 0; }
+      .promo-card { grid-template-columns: 1fr; }
+      .promo-frame { border-right: 0; border-bottom: 1px solid var(--border); }
+      .hero-readouts, .telemetry-grid, .enquiry-grid { grid-template-columns: 1fr; }
+      .enquiry-panel, .search-console { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="style-strip">
+    <div class="container style-strip-inner">
+      <div class="style-tag">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>STYLE 02 / 05 — DARK BIOTECH LAB</span>
+      </div>
+      <a class="all-styles-link" href="index.html">All styles</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-plaque" href="#home" aria-label="Bio-Station Limited Home">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAABFCAYAAACse5h3AAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAD+JaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzA2NyA3OS4xNTc3NDcsIDIwMTUvMDMvMzAtMjM6NDA6NDIgICAgICAgICI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgICAgICAgICB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgICAgICAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgICAgICAgICB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpNb2RpZnlEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNb2RpZnlEYXRlPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8eG1wOkNyZWF0ZURhdGU+MjAxNy0wNi0xNVQxOTowNzo1MyswODowMDwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6TWV0YWRhdGFEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNZXRhZGF0YURhdGU+CiAgICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2UvcG5nPC9kYzpmb3JtYXQ+CiAgICAgICAgIDxwaG90b3Nob3A6Q29sb3JNb2RlPjM8L3Bob3Rvc2hvcDpDb2xvck1vZGU+CiAgICAgICAgIDx4bXBNTTpJbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC94bXBNTTpJbnN0YW5jZUlEPgogICAgICAgICA8eG1wTU06RG9jdW1lbnRJRD5hZG9iZTpkb2NpZDpwaG90b3Nob3A6MmZkMWY5ZTAtODYzYi0xMWU3LWI3NDYtYWQ5ZGJkMDk1ZWQ2PC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwvc3RFdnQ6c29mdHdhcmVBZ2VudD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmNoYW5nZWQ+Lzwvc3RFdnQ6Y2hhbmdlZD4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPmNvbnZlcnRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5mcm9tIGltYWdlL2pwZWcgdG8gaW1hZ2UvcG5nPC9zdEV2dDpwYXJhbWV0ZXJzPgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+ZGVyaXZlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5jb252ZXJ0ZWQgZnJvbSBpbWFnZS9qcGVnIHRvIGltYWdlL3BuZzwvc3RFdnQ6cGFyYW1ldGVycz4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPnNhdmVkPC9zdEV2dDphY3Rpb24+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDppbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC9zdEV2dDppbnN0YW5jZUlEPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6d2hlbj4yMDE3LTA4LTIxVDE0OjM3OjM4KzA4OjAwPC9zdEV2dDp3aGVuPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6c29mdHdhcmVBZ2VudD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNSAoV2luZG93cyk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpjaGFuZ2VkPi88L3N0RXZ0OmNoYW5nZWQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwveG1wTU06SGlzdG9yeT4KICAgICAgICAgPHhtcE1NOkRlcml2ZWRGcm9tIHJkZjpwYXJzZVR5cGU9IlJlc291cmNlIj4KICAgICAgICAgICAgPHN0UmVmOmluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0UmVmOmluc3RhbmNlSUQ+CiAgICAgICAgICAgIDxzdFJlZjpkb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpkb2N1bWVudElEPgogICAgICAgICAgICA8c3RSZWY6b3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpvcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDwveG1wTU06RGVyaXZlZEZyb20+CiAgICAgICAgIDx0aWZmOkltYWdlV2lkdGg+MTAyNDwvdGlmZjpJbWFnZVdpZHRoPgogICAgICAgICA8dGlmZjpJbWFnZUxlbmd0aD43Njg8L3RpZmY6SW1hZ2VMZW5ndGg+CiAgICAgICAgIDx0aWZmOkJpdHNQZXJTYW1wbGU+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjg8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT44PC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+ODwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwvdGlmZjpCaXRzUGVyU2FtcGxlPgogICAgICAgICA8dGlmZjpQaG90b21ldHJpY0ludGVycHJldGF0aW9uPjI8L3RpZmY6UGhvdG9tZXRyaWNJbnRlcnByZXRhdGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6U2FtcGxlc1BlclBpeGVsPjM8L3RpZmY6U2FtcGxlc1BlclBpeGVsPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8ZXhpZjpFeGlmVmVyc2lvbj4wMjIxPC9leGlmOkV4aWZWZXJzaW9uPgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xMDI0PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjc2ODwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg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" alt="Bio-Station Limited logo">
+      </a>
+      <nav class="nav-bar" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#promotions">Promotions</a>
+        <a href="#about">About Us</a>
+        <a href="#brands">Main Brands</a>
+        <a href="#product-search">Product Search</a>
+        <a href="#news-events">News &amp; Events</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#home">Home</a>
+      <a href="#promotions">Promotions</a>
+      <a href="#about">About Us</a>
+      <a href="#brands">Main Brands</a>
+      <a href="#product-search">Product Search</a>
+      <a href="#news-events">News &amp; Events</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">FO TAN, HONG KONG · LIFE-SCIENCE SUPPLY SINCE 2010</span>
+          <h1>Cold-Chain Life-Science Supply Built for Hong Kong Research</h1>
+          <p class="hero-lead">
+            Bio-Station Limited supplies universities, hospitals, and biomedical laboratories across Hong Kong with genuine reagents, laboratory consumables, and benchtop instruments through authorised global channels.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-luminous" href="#contact">Open General Enquiry</a>
+            <a class="btn btn-ghost" href="#product-search">Search by Catalog No.</a>
+            <a class="btn btn-ghost" href="#promotions">Retained Promotions</a>
+          </div>
+          <div class="hero-readouts">
+            <div>
+              <div class="readout-k">Cold-Chain Control</div>
+              <div class="readout-v">2–8°C / -20°C / Dry Ice</div>
+            </div>
+            <div>
+              <div class="readout-k">Documentation</div>
+              <div class="readout-v">Batch CoA &amp; SDS</div>
+            </div>
+            <div>
+              <div class="readout-k">HK Quotation Desk</div>
+              <div class="readout-v">1 Business Day</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="helix-panel" aria-label="Bio-Station Hong Kong Capabilities Schematic">
+          <div class="helix-panel-head">
+            <span>BIO-STATION // HK-FOTAN HUB</span>
+            <span>MON–FRI 09:00–18:00 HKT</span>
+          </div>
+          <svg class="helix-svg" viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric double-helix waveform graphic">
+            <defs>
+              <linearGradient id="strandA" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#005bb5"/>
+                <stop offset="50%" stop-color="#00b4f0"/>
+                <stop offset="100%" stop-color="#2dd4bf"/>
+              </linearGradient>
+              <linearGradient id="strandB" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00b4f0" stop-opacity="0.35"/>
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#005bb5" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(148,179,214,0.12)" stroke-width="1">
+              <line x1="0" y1="40" x2="460" y2="40"/>
+              <line x1="0" y1="110" x2="460" y2="110"/>
+              <line x1="0" y1="180" x2="460" y2="180"/>
+              <line x1="92" y1="10" x2="92" y2="210"/>
+              <line x1="230" y1="10" x2="230" y2="210"/>
+              <line x1="368" y1="10" x2="368" y2="210"/>
+            </g>
+            <g stroke="rgba(0,180,240,0.28)" stroke-width="1.5">
+              <line x1="55" y1="68" x2="55" y2="152"/>
+              <line x1="115" y1="48" x2="115" y2="172"/>
+              <line x1="175" y1="74" x2="175" y2="146"/>
+              <line x1="285" y1="74" x2="285" y2="146"/>
+              <line x1="345" y1="48" x2="345" y2="172"/>
+              <line x1="405" y1="68" x2="405" y2="152"/>
+            </g>
+            <path d="M 10 110 C 75 24, 155 24, 230 110 C 305 196, 385 196, 450 110" stroke="url(#strandA)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 10 110 C 75 196, 155 196, 230 110 C 305 24, 385 24, 450 110" stroke="url(#strandB)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="115" cy="48" r="4.5" fill="#00b4f0"/>
+            <circle cx="115" cy="172" r="4.5" fill="#38bdf8"/>
+            <circle cx="230" cy="110" r="5" fill="#2dd4bf"/>
+            <circle cx="345" cy="48" r="4.5" fill="#38bdf8"/>
+            <circle cx="345" cy="172" r="4.5" fill="#00b4f0"/>
+          </svg>
+          <div class="helix-panel-foot">
+            <div>
+              <strong>CORE PARTNERS</strong>
+              Abcam · MCE · Takara · ABclonal
+            </div>
+            <div>
+              <strong>DIRECT DESK</strong>
+              +852-3565 0223 · sales@bio-station.net
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Promotions directly below Hero -->
+    <section id="promotions" class="sec-elev">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">01 // RETAINED CAMPAIGN POSTERS</span>
+            <h2>Promotions</h2>
+            <p>Original promotion posters retained from bio-station.net for prototype review. Printed dates are quoted verbatim from each poster.</p>
+          </div>
+        </div>
+
+        <div class="proto-alert" role="note">
+          <strong>Prototype · Likely Expired / confirm eligibility:</strong> Printed validity dates below do not indicate active status. Contact our Hong Kong desk (+852-3565 0223 or sales@bio-station.net) to confirm current eligibility before ordering.
+        </div>
+
+        <div class="promo-grid">
+          <article class="promo-card">
+            <div class="promo-frame">
+              <img src="https://www.bio-station.net/usr/uploads/1/202508/abcam%20Promotion%202(3).jpg" alt="Abcam Primary Antibody Promotion poster showing printed dates 8.12 Tues to 9.26 Fri" loading="lazy">
+            </div>
+            <div class="promo-info">
+              <span class="expired-pill">Prototype · Likely Expired / confirm eligibility</span>
+              <h3>Abcam Primary Antibody Promotion</h3>
+              <div class="promo-printed">Printed dates: 8.12 Tues – 9.26 Fri (year not printed)</div>
+              <p>Two-page original poster showing a Buy 3 Get 1 Free offer across eligible primary &amp; secondary antibodies, proteins, small molecule compounds, and knockout cell lines (lowest-priced item free in each qualifying set of four), plus a gift option with any 100 µL primary antibody.</p>
+              <a class="promo-pdf-btn" href="https://www.bio-station.net/usr/uploads/6/202508/abcam%20Buy%203%20get%201%20free%20Promotion-A4Printing_Poster_2.pdf" target="_blank" rel="noopener noreferrer">Open Original PDF</a>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <div class="promo-frame">
+              <img src="https://www.bio-station.net/usr/uploads/1/202507/Abclonal-20%20uL%20buy%201%20Get%201%20Free_2.jpg" alt="ABclonal 20 uL Buy 1 Get 1 Free Promotion poster valid August 1 to December 31, 2025" loading="lazy">
+            </div>
+            <div class="promo-info">
+              <span class="expired-pill">Prototype · Likely Expired / confirm eligibility</span>
+              <h3>ABclonal 20 µL Buy 1 Get 1 Free Promotion</h3>
+              <div class="promo-printed">Printed validity: August 1 – December 31, 2025</div>
+              <p>Original poster for SMab™ recombinant rabbit monoclonal antibodies showing 20 µL Buy 1 Get 1 Free and 25% off 100 µL (T) ABflo™ flow cytometry items (poster promo code: ABA20250801).</p>
+              <a class="promo-pdf-btn" href="https://www.bio-station.net/usr/uploads/6/202507/Abclonal-20%20uL%20buy%201%20Get%201%20Free.pdf" target="_blank" rel="noopener noreferrer">Open Original PDF</a>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <div class="promo-frame">
+              <img src="https://www.bio-station.net/usr/uploads/1/202502/1.jpg" alt="Abcam Buy 3 Get 1 Free Promotion poster showing printed dates 14th Feb to 28th Feb" loading="lazy">
+            </div>
+            <div class="promo-info">
+              <span class="expired-pill">Prototype · Likely Expired / confirm eligibility</span>
+              <h3>Abcam Buy 3 Get 1 Free Promotion</h3>
+              <div class="promo-printed">Printed dates: 14th Feb – 28th Feb (gifts: 14th Feb – 30th Apr; year not printed)</div>
+              <p>Two-page original poster showing Buy 3 Get 1 Free on primary antibodies (free item is the lowest-priced item), together with gift options printed for 100 µL and 40 µL primary antibodies.</p>
+              <a class="promo-pdf-btn" href="https://www.bio-station.net/usr/uploads/6/202502/Abcam%20%E8%B2%B7%E4%B8%89%E9%80%81%E4%B8%80.pdf" target="_blank" rel="noopener noreferrer">Open Original PDF</a>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <div class="promo-frame">
+              <img src="https://www.bio-station.net/usr/uploads/1/202501/1.png" alt="Bioss In-Stock Antibodies and Abcam Promotion poster marked limited quantity, while supplies last" loading="lazy">
+            </div>
+            <div class="promo-info">
+              <span class="expired-pill">Prototype · Likely Expired / confirm eligibility</span>
+              <h3>Bioss In-Stock Antibodies and Abcam Promotion</h3>
+              <div class="promo-printed">No validity date printed; limited quantity / while supplies last</div>
+              <p>Two-page original poster featuring selected Bioss 100 µL antibodies (loading control, tag, cell biology, and cancer panels) with Buy 1 Get 1 Free terms and an Abcam 30% Off page, both marked while supplies last.</p>
+              <a class="promo-pdf-btn" href="https://www.bio-station.net/usr/uploads/6/202501/Bioss-In%20Stock%20Antibodies%20Year%20End%20Promotionpdf%203.pdf" target="_blank" rel="noopener noreferrer">Open Original PDF</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">02 // COMPANY PROFILE</span>
+            <h2>About Us</h2>
+            <p>Established in 2010 in Hong Kong, operating from Fo Tan, New Territories.</p>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-copy">
+            <p>Founded in 2010, Bio-Station Limited is an established Hong Kong life-science distributor supplying genuine reagents, laboratory consumables, and benchtop instruments to universities, hospitals, and research laboratories.</p>
+            <p>From our Fo Tan, New Territories base, we bridge global life-science manufacturers with local biomedical research teams. Through authorised supply channels, we support routine wet-lab workflows — from molecular biology and protein analysis to cell culture and small-molecule screening — with responsive institutional quotation and purchase-order handling.</p>
+            <p>Every temperature-sensitive shipment is managed under controlled cold-chain storage and delivery (2–8°C, -20°C, and dry-ice handling) to safeguard antibody, enzyme, and bioactive compound performance from warehouse to laboratory bench.</p>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-card">
+              <span class="telemetry-label">EST. 2010</span>
+              <h3>Hong Kong Track Record</h3>
+              <p>Supporting Hong Kong universities, hospital clinical research units, and biotech laboratories.</p>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-label">COLD-CHAIN</span>
+              <h3>2–8°C / -20°C / Dry Ice</h3>
+              <p>Temperature-monitored storage and delivery coordinated directly with receiving labs.</p>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-label">TRACEABILITY</span>
+              <h3>Authorised Channels</h3>
+              <p>Genuine manufacturer supply with batch traceability, CoA, and SDS documentation.</p>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-label">PROCUREMENT</span>
+              <h3>1-Business-Day Quotes</h3>
+              <p>Formal multi-item quotations and PO handling Mon–Fri, 09:00–18:00 HKT from Fo Tan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Brands -->
+    <section id="brands" class="sec-elev">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">03 // AUTHORISED PORTFOLIO</span>
+            <h2>Main Brands</h2>
+            <p>Four flagship global life-science partners distributed in Hong Kong by Bio-Station Limited.</p>
+          </div>
+        </div>
+
+        <div class="brands-grid">
+          <article class="brand-module">
+            <div class="brand-top">
+              <h3>Abcam</h3>
+              <span class="brand-domain">Antibodies &amp; Proteomics</span>
+            </div>
+            <p class="brand-desc">Globally recognized life-science leader providing rigorously validated recombinant antibodies, assay kits, and bioactive proteins designed for reproducible research outcomes.</p>
+            <div class="brand-specs">
+              <div><strong>Key Product Lines:</strong> RabMAb® recombinant monoclonal antibodies, SimpleStep ELISA® kits, carrier-free antibodies, and cellular/metabolic assay kits.</div>
+              <div><strong>Core Applications:</strong> Western blot (WB), IHC-P, ICC/IF, flow cytometry, ChIP, and multiplex spatial proteomics.</div>
+            </div>
+          </article>
+
+          <article class="brand-module">
+            <div class="brand-top">
+              <h3>MCE (MedChemExpress)</h3>
+              <span class="brand-domain">Bioactive Small Molecules</span>
+            </div>
+            <p class="brand-desc">Specialist supplier of high-purity bioactive compounds, pathway inhibitors, and curated screening libraries supporting translational medicine and drug discovery labs.</p>
+            <div class="brand-specs">
+              <div><strong>Key Product Lines:</strong> Small-molecule inhibitors &amp; agonists, PROTACs &amp; ADC linkers, protease/phosphatase inhibitor cocktails, and ready-to-screen compound libraries.</div>
+              <div><strong>Core Applications:</strong> Signal transduction, oncology &amp; immunology pathways, epigenetics, cell lysis protection, and high-throughput screening (HTS).</div>
+            </div>
+          </article>
+
+          <article class="brand-module is-takara">
+            <div class="brand-top">
+              <h3>Takara (Takara Bio)</h3>
+              <span class="brand-domain">Molecular Biology &amp; Genomics</span>
+            </div>
+            <p class="brand-desc">Pioneering Japanese biotechnology innovator trusted worldwide for high-sensitivity molecular biology enzymes, reverse transcription kits, and stem cell reagents.</p>
+            <div class="takara-badge">Takara — Hong Kong local stock; please confirm availability.</div>
+            <div class="brand-specs">
+              <div><strong>Key Product Lines:</strong> PrimeScript™ RT-qPCR master mixes (incl. RR036A), In-Fusion® seamless cloning, PrimeSTAR® high-fidelity PCR, and Cellartis® stem cell systems.</div>
+              <div><strong>Core Applications:</strong> RT-qPCR gene expression, cDNA synthesis, molecular cloning, NGS library preparation, and cell &amp; gene therapy workflows.</div>
+            </div>
+          </article>
+
+          <article class="brand-module">
+            <div class="brand-top">
+              <h3>ABclonal</h3>
+              <span class="brand-domain">Recombinant mAbs &amp; Enzymes</span>
+            </div>
+            <p class="brand-desc">Dynamic reagent manufacturer delivering high-specificity rabbit monoclonal &amp; PolymAb® antibodies, ELISA kits, and molecular biology enzymes.</p>
+            <div class="brand-specs">
+              <div><strong>Key Product Lines:</strong> Rabbit PolymAb® &amp; recombinant mAbs (incl. AC027PM), phospho-specific &amp; PTM antibodies, RK-series ELISA kits, and molecular/NGS enzymes.</div>
+              <div><strong>Core Applications:</strong> Western blot &amp; loading controls, immunofluorescence (IF), immunoprecipitation (IP/ChIP), immunoassay quantification, and RNA-seq prep.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Search -->
+    <section id="product-search">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">04 // CATALOG LOOKUP</span>
+            <h2>Product Search</h2>
+            <p>Select a brand and enter a catalog number to populate the General Enquiry Form directly below.</p>
+          </div>
+        </div>
+
+        <div class="search-console">
+          <form class="search-grid" id="catalog-search-form">
+            <div class="field">
+              <label for="search-brand">Brand <span>（代理品牌）</span></label>
+              <select class="dark-control" id="search-brand" name="searchBrand">
+                <option value="Abcam">Abcam</option>
+                <option value="MCE (MedChemExpress)">MCE (MedChemExpress)</option>
+                <option value="Takara">Takara</option>
+                <option value="ABclonal">ABclonal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-catalog">Catalog Number <span>（货号）</span></label>
+              <input class="dark-control mono" id="search-catalog" name="searchCatalog" type="text" placeholder="e.g. RR036A, AC027PM" autocomplete="off">
+            </div>
+            <button class="btn btn-luminous" type="submit">Load into Enquiry Form</button>
+          </form>
+          <p class="search-hint">No online pricing is displayed. Submitting prefills your selected brand and catalog number in the General Enquiry Form for direct Hong Kong quotation.</p>
+          <div class="search-feedback" id="search-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Events -->
+    <section id="news-events" class="sec-elev">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">05 // RETAINED ARCHIVE</span>
+            <h2>News &amp; Events</h2>
+            <p>Two original News &amp; Events entries retained verbatim from bio-station.net (original article pages contain photos only).</p>
+          </div>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-panel">
+            <div class="event-img-wrap">
+              <img src="https://www.bio-station.net/usr/uploads/1/202308/QQ%E5%9B%BE%E7%89%8720230830154732.jpg" alt="[Conference &amp; Exhibition] Bio-Station Attended the Croucher Summer Course - Precision Genome Engin" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-time">Release time: 8/2/2023 9:00:00 AM</span>
+              <h3>[Conference &amp; Exhibition] Bio-Station Attended the Croucher Summer Course - Precision Genome Engin</h3>
+              <p class="event-meta">Retained from bio-station.net (photo-only original article)</p>
+              <a class="event-link" href="https://www.bio-station.net/article/16.html" target="_blank" rel="noopener noreferrer">Read More</a>
+            </div>
+          </article>
+
+          <article class="event-panel">
+            <div class="event-img-wrap">
+              <img src="https://www.bio-station.net/usr/uploads/1/202308/QQ%E5%9B%BE%E7%89%8720230830161008.jpg" alt="[Conference &amp; Exhibition] 1st CTSCB Symposium Stem Cell Translation" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-time">Release time: 2/9/2023 9:00:00 AM</span>
+              <h3>[Conference &amp; Exhibition] 1st CTSCB Symposium Stem Cell Translation</h3>
+              <p class="event-meta">Retained from bio-station.net (photo-only original article)</p>
+              <a class="event-link" href="https://www.bio-station.net/article/17.html" target="_blank" rel="noopener noreferrer">Read More</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Single General Enquiry -->
+    <section id="contact">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <span class="sec-kicker">06 // HONG KONG DESK</span>
+            <h2>Contact &amp; General Enquiry</h2>
+            <p>Direct Hong Kong sales &amp; customer service desk in Fo Tan, New Territories.</p>
+          </div>
+        </div>
+
+        <div class="contact-deck">
+          <aside class="channels-box" aria-label="Direct Contact Details">
+            <div class="channel-item">
+              <div class="channel-label">Tel / WhatsApp</div>
+              <div class="channel-val">
+                <a href="tel:+85235650223">+852-3565 0223</a> ·
+                <a href="https://wa.me/85235650223" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+              </div>
+            </div>
+            <div class="channel-item">
+              <div class="channel-label">Sales &amp; Quotations</div>
+              <div class="channel-val"><a href="mailto:sales@bio-station.net">sales@bio-station.net</a></div>
+            </div>
+            <div class="channel-item">
+              <div class="channel-label">Customer Service</div>
+              <div class="channel-val"><a href="mailto:cs@bio-station.net">cs@bio-station.net</a></div>
+            </div>
+            <div class="channel-item">
+              <div class="channel-label">Fo Tan Office</div>
+              <div class="channel-val">Flat 6, 11/F, Hopeful Factory Centre, No. 10-16 Wo Shing Street, Fo Tan, N.T., Hong Kong</div>
+            </div>
+            <div class="channel-item">
+              <div class="channel-label">Operating Hours</div>
+              <div class="channel-val">Mon–Fri, 09:00–18:00 HKT</div>
+            </div>
+          </aside>
+
+          <div class="enquiry-panel">
+            <h3>General Enquiry Form</h3>
+            <p class="enquiry-note">Static prototype handoff — submitting composes your details for Email (sales@bio-station.net) or WhatsApp (+852-3565 0223). No server receives this submission.</p>
+
+            <form id="enquiry-form">
+              <div class="enquiry-grid">
+                <div class="field">
+                  <label for="enquiry-brand">Brand <span>（代理品牌）</span> *</label>
+                  <select class="dark-control" id="enquiry-brand" name="brand" required>
+                    <option value="Abcam">Abcam</option>
+                    <option value="MCE (MedChemExpress)">MCE (MedChemExpress)</option>
+                    <option value="Takara">Takara</option>
+                    <option value="ABclonal">ABclonal</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-catalog">Catalog Number <span>（货号）</span></label>
+                  <input class="dark-control mono" id="enquiry-catalog" name="catalogNumber" type="text" placeholder="e.g. RR036A">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-product">Product Name <span>（产品名）</span></label>
+                  <input class="dark-control" id="enquiry-product" name="productName" type="text" placeholder="Product or reagent name">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-spec">Specification <span>（规格）</span></label>
+                  <input class="dark-control" id="enquiry-spec" name="specification" type="text" placeholder="Pack size / quantity">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-name">Name *</label>
+                  <input class="dark-control" id="enquiry-name" name="name" type="text" required placeholder="Your full name">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-org">Institution / Company *</label>
+                  <input class="dark-control" id="enquiry-org" name="organization" type="text" required placeholder="University, hospital, or lab">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-email">Email *</label>
+                  <input class="dark-control" id="enquiry-email" name="email" type="email" required placeholder="name@institution.edu.hk">
+                </div>
+
+                <div class="field">
+                  <label for="enquiry-phone">Phone / WhatsApp *</label>
+                  <input class="dark-control" id="enquiry-phone" name="phone" type="tel" required placeholder="+852-XXXX XXXX">
+                </div>
+
+                <div class="field full-span">
+                  <label for="enquiry-message">Message <span>(Optional)</span></label>
+                  <textarea class="dark-control" id="enquiry-message" name="message" placeholder="Additional catalog items, promotion confirmation, or notes"></textarea>
+                </div>
+              </div>
+
+              <div class="submit-row">
+                <button class="btn btn-luminous" type="submit">Send via Email (sales@bio-station.net)</button>
+                <button class="btn btn-ghost" type="button" id="btn-whatsapp">Send via WhatsApp (+852-3565 0223)</button>
+              </div>
+            </form>
+
+            <div class="dispatch-result" id="handoff-output" aria-live="polite">
+              <p id="handoff-status"></p>
+              <pre class="dispatch-pre" id="handoff-preview"></pre>
+              <button class="btn btn-ghost" type="button" id="btn-copy">Copy Enquiry Text</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="logo-plaque" style="margin-bottom:14px;">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAABFCAYAAACse5h3AAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAD+JaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pgo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJBZG9iZSBYTVAgQ29yZSA1LjYtYzA2NyA3OS4xNTc3NDcsIDIwMTUvMDMvMzAtMjM6NDA6NDIgICAgICAgICI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgICAgICAgICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgICAgICAgICB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgICAgICAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgICAgICAgICB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpNb2RpZnlEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNb2RpZnlEYXRlPgogICAgICAgICA8eG1wOkNyZWF0b3JUb29sPkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8eG1wOkNyZWF0ZURhdGU+MjAxNy0wNi0xNVQxOTowNzo1MyswODowMDwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6TWV0YWRhdGFEYXRlPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3htcDpNZXRhZGF0YURhdGU+CiAgICAgICAgIDxkYzpmb3JtYXQ+aW1hZ2UvcG5nPC9kYzpmb3JtYXQ+CiAgICAgICAgIDxwaG90b3Nob3A6Q29sb3JNb2RlPjM8L3Bob3Rvc2hvcDpDb2xvck1vZGU+CiAgICAgICAgIDx4bXBNTTpJbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC94bXBNTTpJbnN0YW5jZUlEPgogICAgICAgICA8eG1wTU06RG9jdW1lbnRJRD5hZG9iZTpkb2NpZDpwaG90b3Nob3A6MmZkMWY5ZTAtODYzYi0xMWU3LWI3NDYtYWQ5ZGJkMDk1ZWQ2PC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+c2F2ZWQ8L3N0RXZ0OmFjdGlvbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0Omluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0RXZ0Omluc3RhbmNlSUQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDp3aGVuPjIwMTctMDgtMjFUMTQ6Mzc6MzgrMDg6MDA8L3N0RXZ0OndoZW4+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpzb2Z0d2FyZUFnZW50PkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE1IChXaW5kb3dzKTwvc3RFdnQ6c29mdHdhcmVBZ2VudD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmNoYW5nZWQ+Lzwvc3RFdnQ6Y2hhbmdlZD4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPmNvbnZlcnRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5mcm9tIGltYWdlL2pwZWcgdG8gaW1hZ2UvcG5nPC9zdEV2dDpwYXJhbWV0ZXJzPgogICAgICAgICAgICAgICA8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+ZGVyaXZlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6cGFyYW1ldGVycz5jb252ZXJ0ZWQgZnJvbSBpbWFnZS9qcGVnIHRvIGltYWdlL3BuZzwvc3RFdnQ6cGFyYW1ldGVycz4KICAgICAgICAgICAgICAgPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0iUmVzb3VyY2UiPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6YWN0aW9uPnNhdmVkPC9zdEV2dDphY3Rpb24+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDppbnN0YW5jZUlEPnhtcC5paWQ6MTExZWZhMzUtNWU3Yi1jYTQxLTg5OWItYzU2MWI2YTk2Y2RjPC9zdEV2dDppbnN0YW5jZUlEPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6d2hlbj4yMDE3LTA4LTIxVDE0OjM3OjM4KzA4OjAwPC9zdEV2dDp3aGVuPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6c29mdHdhcmVBZ2VudD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNSAoV2luZG93cyk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpjaGFuZ2VkPi88L3N0RXZ0OmNoYW5nZWQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwveG1wTU06SGlzdG9yeT4KICAgICAgICAgPHhtcE1NOkRlcml2ZWRGcm9tIHJkZjpwYXJzZVR5cGU9IlJlc291cmNlIj4KICAgICAgICAgICAgPHN0UmVmOmluc3RhbmNlSUQ+eG1wLmlpZDoyMWEyMzE1My0wZGQzLTZlNDktODk2MC0wZTljODQ3OTRkMDU8L3N0UmVmOmluc3RhbmNlSUQ+CiAgICAgICAgICAgIDxzdFJlZjpkb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpkb2N1bWVudElEPgogICAgICAgICAgICA8c3RSZWY6b3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6MjFhMjMxNTMtMGRkMy02ZTQ5LTg5NjAtMGU5Yzg0Nzk0ZDA1PC9zdFJlZjpvcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDwveG1wTU06RGVyaXZlZEZyb20+CiAgICAgICAgIDx0aWZmOkltYWdlV2lkdGg+MTAyNDwvdGlmZjpJbWFnZVdpZHRoPgogICAgICAgICA8dGlmZjpJbWFnZUxlbmd0aD43Njg8L3RpZmY6SW1hZ2VMZW5ndGg+CiAgICAgICAgIDx0aWZmOkJpdHNQZXJTYW1wbGU+CiAgICAgICAgICAgIDxyZGY6U2VxPgogICAgICAgICAgICAgICA8cmRmOmxpPjg8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT44PC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+ODwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwvdGlmZjpCaXRzUGVyU2FtcGxlPgogICAgICAgICA8dGlmZjpQaG90b21ldHJpY0ludGVycHJldGF0aW9uPjI8L3RpZmY6UGhvdG9tZXRyaWNJbnRlcnByZXRhdGlvbj4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6U2FtcGxlc1BlclBpeGVsPjM8L3RpZmY6U2FtcGxlc1BlclBpeGVsPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj4yMDAwMDAwLzEwMDAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8ZXhpZjpFeGlmVmVyc2lvbj4wMjIxPC9leGlmOkV4aWZWZXJzaW9uPgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xMDI0PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjc2ODwvZXhpZjpQaXhlbFlEaW1lbnNpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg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" alt="Bio-Station Limited" style="height:26px;">
+          </span>
+          <p style="margin:10px 0 0;">Hong Kong life-science distributor supplying reagents, laboratory consumables, and benchtop instruments to universities, hospitals, and research laboratories since 2010.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Sections</h3>
+          <ul class="footer-nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#promotions">Promotions</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#brands">Main Brands</a></li>
+            <li><a href="#product-search">Product Search</a></li>
+            <li><a href="#news-events">News &amp; Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Hong Kong Contact</h3>
+          <p style="margin:0 0 6px;">Tel / WhatsApp: <a href="tel:+85235650223" style="color:#eef5ff;">+852-3565 0223</a></p>
+          <p style="margin:0 0 6px;">Sales: <a href="mailto:sales@bio-station.net" style="color:#7ee0ff;">sales@bio-station.net</a></p>
+          <p style="margin:0 0 6px;">Customer Service: <a href="mailto:cs@bio-station.net" style="color:#7ee0ff;">cs@bio-station.net</a></p>
+          <p style="margin:0;">Flat 6, 11/F, Hopeful Factory Centre, No. 10-16 Wo Shing Street, Fo Tan, N.T., Hong Kong</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Bio-Station Limited. Static prototype — Style 02: Dark Biotech Lab.</span>
+        <a href="index.html">Back to All Styles</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          const open = menu.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        menu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            menu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const catalogForm = document.getElementById('catalog-search-form');
+      const searchBrand = document.getElementById('search-brand');
+      const searchCatalog = document.getElementById('search-catalog');
+      const searchStatus = document.getElementById('search-status');
+      const enquiryBrand = document.getElementById('enquiry-brand');
+      const enquiryCatalog = document.getElementById('enquiry-catalog');
+      const enquiryProduct = document.getElementById('enquiry-product');
+      const enquiryForm = document.getElementById('enquiry-form');
+
+      if (catalogForm) {
+        catalogForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const b = searchBrand.value;
+          const c = searchCatalog.value.trim();
+          enquiryBrand.value = b;
+          enquiryCatalog.value = c;
+          searchStatus.textContent = c
+            ? 'Loaded Brand (' + b + ') and Catalog Number (' + c + ') into the General Enquiry Form below.'
+            : 'Selected Brand (' + b + ') in the General Enquiry Form below.';
+          searchStatus.classList.add('visible');
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            (c ? enquiryProduct : enquiryCatalog).focus({ preventScroll: true });
+          }, 350);
+        });
+      }
+
+      const handoffOutput = document.getElementById('handoff-output');
+      const handoffStatus = document.getElementById('handoff-status');
+      const handoffPreview = document.getElementById('handoff-preview');
+      const btnWhatsapp = document.getElementById('btn-whatsapp');
+      const btnCopy = document.getElementById('btn-copy');
+
+      function buildPayload() {
+        const brand = document.getElementById('enquiry-brand').value;
+        const cat = document.getElementById('enquiry-catalog').value.trim() || '(Not specified)';
+        const prod = document.getElementById('enquiry-product').value.trim() || '(Not specified)';
+        const spec = document.getElementById('enquiry-spec').value.trim() || '(Not specified)';
+        const name = document.getElementById('enquiry-name').value.trim();
+        const org = document.getElementById('enquiry-org').value.trim();
+        const email = document.getElementById('enquiry-email').value.trim();
+        const phone = document.getElementById('enquiry-phone').value.trim();
+        const msg = document.getElementById('enquiry-message').value.trim();
+
+        const lines = [
+          'Bio-Station Limited — General Product Enquiry',
+          '============================================',
+          'Brand (代理品牌): ' + brand,
+          'Catalog Number (货号): ' + cat,
+          'Product Name (产品名): ' + prod,
+          'Specification (规格): ' + spec,
+          '',
+          'Contact Details:',
+          'Name: ' + name,
+          'Institution / Company: ' + org,
+          'Email: ' + email,
+          'Phone / WhatsApp: ' + phone
+        ];
+        if (msg) lines.push('', 'Message:', msg);
+        return {
+          subject: 'Bio-Station Enquiry — ' + brand + (cat !== '(Not specified)' ? ' (' + cat + ')' : ''),
+          body: lines.join('\n')
+        };
+      }
+
+      function dispatch(mode) {
+        if (!enquiryForm.reportValidity()) return;
+        const payload = buildPayload();
+        handoffPreview.textContent = payload.body;
+        handoffOutput.classList.add('visible');
+        if (mode === 'whatsapp') {
+          handoffStatus.textContent = 'Static prototype handoff: Opening WhatsApp (+852-3565 0223) with your composed message. No server received this submission.';
+          window.open('https://wa.me/85235650223?text=' + encodeURIComponent(payload.body), '_blank', 'noopener,noreferrer');
+        } else {
+          handoffStatus.textContent = 'Static prototype handoff: Opening email draft to sales@bio-station.net. No server received this submission.';
+          window.location.href = 'mailto:sales@bio-station.net?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(payload.body);
+        }
+      }
+
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          dispatch('email');
+        });
+      }
+      if (btnWhatsapp) {
+        btnWhatsapp.addEventListener('click', function () { dispatch('whatsapp'); });
+      }
+      if (btnCopy) {
+        btnCopy.addEventListener('click', function () {
+          if (navigator.clipboard && handoffPreview.textContent) {
+            navigator.clipboard.writeText(handoffPreview.textContent).then(function () {
+              btnCopy.textContent = 'Copied to Clipboard';
+              setTimeout(function () { btnCopy.textContent = 'Copy Enquiry Text'; }, 2000);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
