@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bio-Station 七個版本比較</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f4f7fb;color:#123;line-height:1.6}
+header{background:#0b2545;color:#fff;padding:24px 18px}h1{margin:0 0 8px;font-size:24px}.wrap{max-width:980px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tag{display:inline-block;background:#e8f0fe;color:#0b4ea2;border-radius:999px;padding:2px 10px;font-size:13px}
+a.btn{display:inline-block;background:#0b4ea2;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;margin:8px 0}
+dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0}.note{font-size:14px;color:#456}</style></head><body>
+<header><h1>Bio-Station 七個版本比較</h1><p>現行公開版與六個候選版並排比較。正式方向由你選定，本頁不作推薦。促銷只比較呈現位置，未核實內容不代表現行優惠。</p></header>
+<div class="wrap">
+<p class="note">統一查詢準則：選擇分銷品牌或其他，再填貨號、產品名稱和規格；不以逐項產品查詢為準。</p>
+<script>
+const V=[
+["現行公開版（多頁原型）","現行公開","https://lycii1.github.io/bio-station-prototype/","多頁藍白版，首頁主品牌與貨號搜尋並列，品牌呈現完整。","有統一查詢入口與查詢清單；需再核對是否完全符合品牌選擇＋貨號／產品名稱／規格。","導覽第二位（Home 之後），另有獨立 Promotions 頁，位置最突出。","多頁結構，手機需在頁面間跳轉，閱讀路徑較長。"],
+["Style 1 — Swiss Clinical Grid","候選","style-1.html","瑞士臨床格線風，品牌以整齊格線呈現，秩序感強。","單一通用查詢表單，含品牌／其他與規格欄位。","導覽第二位，頁內區塊靠後。","格線在手機上直向堆疊，清晰但較長。"],
+["Style 2 — Dark Biotech Lab","候選","style-2.html","深色實驗室風，品牌呈現對比強烈。","單一通用查詢表單，含品牌／其他與規格欄位。","導覽第二位，頁內區塊靠後。","深底白字手機上醒目，長時間閱讀較吃力。"],
+["Style 3 — Scientific Editorial","候選","style-3.html","科學期刊編輯風，品牌呈現偏文字排版。","單一通用查詢表單，含品牌／其他與規格欄位。","導覽第二位，頁內區塊靠後。","文字密度較高，手機閱讀需較多捲動。"],
+["Style 4 — Warm Organic Research","候選","style-4.html","暖色有機研究風，品牌呈現柔和親切。","單一通用查詢表單，含品牌／其他與規格欄位。","導覽第二位，頁內區塊靠後。","暖色底手機上舒適，資訊層次需留意對比。"],
+["Style 5 — Bold Future Tech","候選","style-5.html","大膽未來科技風，品牌呈現視覺衝擊強。","單一通用查詢表單，含品牌／其他與規格欄位。","導覽第二位，頁內區塊靠後。","大標題手機上突出，內容捲動較多。"],
+["Style 6 — Light Distributor Portal","候選","style-6.html","淺色簡潔版，未展開只顯示 Abcam、MCE、Takara、ABclonal，點擊展開全部 36 個品牌。","統一查詢表單，品牌選單含全部 36 個品牌加其他，填貨號／產品名稱／規格，最符合統一準則。","導覽最後，但首頁 Hero 之下靠前呈現。","淺底簡潔、文字精簡，手機閱讀最輕鬆。"]];
+for(const v of V){document.write(`<section class="card"><span class="tag">${v[1]}</span><h2>${v[0]}</h2><a class="btn" href="${v[2]}" target="_blank" rel="noopener">開啟此版本</a><dl><dt>首頁品牌呈現</dt><dd>${v[3]}</dd><dt>查詢表單</dt><dd>${v[4]}</dd><dt>Promotions 位置</dt><dd>${v[5]}</dd><dt>手機閱讀</dt><dd>${v[6]}</dd></dl></section>`)}
+</script>
+<p class="note">以上為呈現方式比較，不改動任何現有版本。</p>
+</div></body></html>
