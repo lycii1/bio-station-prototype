@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recent Events — Seminars & Technical Briefings | Bio-Station Limited (Prototype)</title>
-  <meta name="description" content="Recent Hong Kong life-science seminars, workshops, and vendor showcases (labeled placeholder records) for Bio-Station Limited.">
+  <title>News &amp; Events | Bio-Station Limited (Prototype)</title>
+  <meta name="description" content="News &amp; Events retained from the original Bio-Station Limited website (bio-station.net) for prototype review.">
   <style>
     :root {
       --blue-950: #00234d;
@@ -1970,11 +1970,11 @@
       flex: 0 1 auto;
     }
 
-    /* Recent Events Section */
+    /* News & Events Section */
     .events-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
     .event-card {
@@ -1988,6 +1988,67 @@
       justify-content: space-between;
       gap: 14px;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--blue-300);
+      box-shadow: var(--shadow-md);
+    }
+
+    .news-photo-link {
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .news-photo-frame {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      padding: 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, var(--blue-50) 0%, var(--white) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .news-photo-link:hover .news-photo-frame {
+      border-color: var(--blue-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .news-photo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 35, 77, 0.1);
+      transition: transform 0.18s ease;
+    }
+
+    .news-photo-link:hover .news-photo {
+      transform: scale(1.015);
+    }
+
+    .news-photo-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(0, 35, 77, 0.86);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+      pointer-events: none;
     }
 
     .event-top {
@@ -2025,7 +2086,12 @@
       margin: 0 0 8px;
       font-size: 1.04rem;
       color: var(--blue-900);
-      line-height: 1.35;
+      line-height: 1.38;
+    }
+
+    .event-card h3 a:hover {
+      color: var(--blue-600);
+      text-decoration: underline;
     }
 
     .event-card p {
@@ -2036,13 +2102,23 @@
 
     .event-meta {
       font-size: 0.78rem;
-      color: var(--slate-500);
-      border-top: 1px solid var(--slate-100);
-      padding-top: 10px;
+      color: var(--slate-600);
+      background: var(--blue-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 9px 11px;
+      line-height: 1.48;
+    }
+
+    .event-card-actions {
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
+    }
+
+    .event-card-actions .btn-primary {
+      flex: 1 1 180px;
     }
 
     /* Callout Banner (Blue & White) */
@@ -2649,6 +2725,10 @@
         height: 340px;
         padding: 10px;
       }
+      .news-photo-frame {
+        height: 220px;
+        padding: 8px;
+      }
       .promo-card-actions {
         flex-direction: column;
       }
@@ -2666,7 +2746,7 @@
     <div class="container proto-banner-inner">
       <div class="proto-text">
         <span class="proto-pill">PROTOTYPE CONCEPT</span>
-        <span>Multi-page redesign prototype for <strong>Bio-Station Limited</strong> (bio-station.net). Sample catalog items, retained original promotion posters (likely expired &mdash; confirm current eligibility before ordering), and placeholder event records shown for review.</span>
+        <span>Multi-page redesign prototype for <strong>Bio-Station Limited</strong> (bio-station.net). Sample catalog items, retained original promotion posters (likely expired &mdash; confirm current eligibility before ordering), and retained original News &amp; Events items shown for review.</span>
       </div>
     </div>
   </div>
@@ -2735,12 +2815,12 @@
       <!-- Mobile Navigation Panel -->
       <div class="mobile-nav-panel" id="mobileNavPanel">
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
-          <a href="promotions.html">Promotions</a>
           <a href="index.html">Home</a>
+          <a href="promotions.html">Promotions</a>
           <a href="about.html">About Us</a>
           <a href="brands.html">Main Brands</a>
           <a href="products.html">Product Search</a>
-          <a href="events.html" class="active" aria-current="page">Recent Events</a>
+          <a href="events.html" class="active" aria-current="page">News &amp; Events</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -2751,12 +2831,12 @@
       <div class="container">
         <nav aria-label="Primary navigation">
           <ul class="nav-links">
-          <li><a href="promotions.html">Promotions</a></li>
           <li><a href="index.html">Home</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="brands.html">Main Brands</a></li>
           <li><a href="products.html">Product Search</a></li>
-          <li><a href="events.html" class="active" aria-current="page">Recent Events</a></li>
+          <li><a href="events.html" class="active" aria-current="page">News &amp; Events</a></li>
           <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
@@ -2772,78 +2852,77 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="index.html">Home</a>
             <span aria-hidden="true">/</span>
-            <span>Recent Events</span>
+            <span>News &amp; Events</span>
           </nav>
-          <h1>Recent Events &amp; Lab Briefings</h1>
-          <p>Highlights of Hong Kong research workshops, vendor showcases, and supplier technical sessions. Cards below are <strong>clearly labeled dated placeholders</strong> ready to be populated with verified Bio-Station event records.</p>
+          <h1>News &amp; Events</h1>
+          <p>Original News &amp; Events entries retained from <strong>bio-station.net</strong> for website prototype review. Titles and printed release times are shown verbatim as published on the original website; the original article pages contain photos only.</p>
         </div>
-        <a class="btn-white" href="contact.html#enquiry-form">Request a Lab Seminar &rarr;</a>
+        <a class="btn-white" href="contact.html#enquiry-form">Contact Our HK Desk &rarr;</a>
       </div>
     </section>
 
-    <!-- Dated Placeholder Event Cards -->
+    <!-- News & Events Retained From Original Website -->
     <section class="band">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Seminars, Exhibitions &amp; Technical Workshops</span>
-            <h2 class="section-title">2026 Event Highlights (Placeholder Records)</h2>
-            <p class="section-desc">Illustrative Hong Kong technical exchange sessions aligned with our core partner brands.</p>
+            <span class="section-eyebrow">Retained From Original Website &middot; Prototype Content</span>
+            <h2 class="section-title">News &amp; Events</h2>
+            <p class="section-desc">Showing the two entries from the original bio-station.net News &amp; Events list with original photos, printed release times, and Read More links to the original photo articles.</p>
+          </div>
+        </div>
+
+        <div class="promo-notice-box" role="note" aria-label="Prototype News and Events notice">
+          <div class="promo-notice-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <strong>Prototype Preview Notice &mdash; Retained Original Website Content:</strong> These two News &amp; Events items are retained directly from the original <a href="https://www.bio-station.net/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">bio-station.net</a> News &amp; Events list (which contains only these two entries). Titles and release times are reproduced verbatim as printed on the original website, and the original article pages contain photos only with no body text.
           </div>
         </div>
 
         <div class="events-grid">
           <article class="event-card">
             <div>
+              <a class="news-photo-link" href="https://www.bio-station.net/article/16.html" target="_blank" rel="noopener noreferrer" aria-label="Open original article for [Conference &amp; Exhibition] Bio-Station Attended the Croucher Summer Course - Precision Genome Engin">
+                <div class="news-photo-frame">
+                  <img class="news-photo" src="https://www.bio-station.net/usr/uploads/1/202308/QQ%E5%9B%BE%E7%89%8720230830154732.jpg" alt="[Conference &amp; Exhibition] Bio-Station Attended the Croucher Summer Course - Precision Genome Engin">
+                  <span class="news-photo-hint">Original Article &nearr;</span>
+                </div>
+              </a>
               <div class="event-top">
-                <span class="event-date-pill">2026-11-18</span>
-                <span class="event-placeholder-pill">Placeholder Event</span>
+                <span class="event-date-pill">Release time: 8/2/2023 9:00:00 AM</span>
+                <span class="event-placeholder-pill">Retained &middot; Prototype</span>
               </div>
-              <h3>Hong Kong RT-qPCR &amp; Molecular Workflow Seminar</h3>
-              <p>Illustrative technical session covering cDNA synthesis optimization, primer efficiency troubleshooting, and cold-chain enzyme handling with Takara molecular biology applications.</p>
+              <h3><a href="https://www.bio-station.net/article/16.html" target="_blank" rel="noopener noreferrer">[Conference &amp; Exhibition] Bio-Station Attended the Croucher Summer Course - Precision Genome Engin</a></h3>
             </div>
             <div>
-              <div class="event-meta">
-                <span>Location: Hong Kong (Placeholder)</span>
-                <span>Format: Technical Workshop</span>
+              <div class="event-meta"><strong>Source:</strong> Retained from bio-station.net (photo-only original article) &middot; <strong>Status:</strong> Prototype content.</div>
+              <div class="event-card-actions">
+                <a class="btn-primary" href="https://www.bio-station.net/article/16.html" target="_blank" rel="noopener noreferrer">Read More &rarr;</a>
               </div>
-              <a class="btn-outline" style="width:100%; margin-top:12px;" href="products.html?brand=Takara">Browse Takara Products &rarr;</a>
             </div>
           </article>
 
           <article class="event-card">
             <div>
+              <a class="news-photo-link" href="https://www.bio-station.net/article/17.html" target="_blank" rel="noopener noreferrer" aria-label="Open original article for [Conference &amp; Exhibition] 1st CTSCB Symposium Stem Cell Translation">
+                <div class="news-photo-frame">
+                  <img class="news-photo" src="https://www.bio-station.net/usr/uploads/1/202308/QQ%E5%9B%BE%E7%89%8720230830161008.jpg" alt="[Conference &amp; Exhibition] 1st CTSCB Symposium Stem Cell Translation">
+                  <span class="news-photo-hint">Original Article &nearr;</span>
+                </div>
+              </a>
               <div class="event-top">
-                <span class="event-date-pill">2026-10-22</span>
-                <span class="event-placeholder-pill">Placeholder Event</span>
+                <span class="event-date-pill">Release time: 2/9/2023 9:00:00 AM</span>
+                <span class="event-placeholder-pill">Retained &middot; Prototype</span>
               </div>
-              <h3>Recombinant Antibody Validation &amp; WB/IHC Exchange</h3>
-              <p>Illustrative researcher briefing highlighting knockout-validated antibody selection, multiplex immunofluorescence controls, and Abcam &amp; ABclonal product updates.</p>
+              <h3><a href="https://www.bio-station.net/article/17.html" target="_blank" rel="noopener noreferrer">[Conference &amp; Exhibition] 1st CTSCB Symposium Stem Cell Translation</a></h3>
             </div>
             <div>
-              <div class="event-meta">
-                <span>Location: Hong Kong (Placeholder)</span>
-                <span>Format: Lab Briefing</span>
+              <div class="event-meta"><strong>Source:</strong> Retained from bio-station.net (photo-only original article) &middot; <strong>Status:</strong> Prototype content.</div>
+              <div class="event-card-actions">
+                <a class="btn-primary" href="https://www.bio-station.net/article/17.html" target="_blank" rel="noopener noreferrer">Read More &rarr;</a>
               </div>
-              <a class="btn-outline" style="width:100%; margin-top:12px;" href="brands.html">Explore Abcam &amp; ABclonal &rarr;</a>
-            </div>
-          </article>
-
-          <article class="event-card">
-            <div>
-              <div class="event-top">
-                <span class="event-date-pill">2026-09-10</span>
-                <span class="event-placeholder-pill">Placeholder Event</span>
-              </div>
-              <h3>Small-Molecule Screening &amp; Cold-Chain Logistics Showcase</h3>
-              <p>Illustrative biomedical vendor day introducing MCE bioactive compound libraries, lysis buffer workflows, and local Fo Tan -20&deg;C reagent delivery coordination.</p>
-            </div>
-            <div>
-              <div class="event-meta">
-                <span>Location: Hong Kong (Placeholder)</span>
-                <span>Format: Vendor Showcase</span>
-              </div>
-              <a class="btn-outline" style="width:100%; margin-top:12px;" href="products.html?brand=MCE">Browse MCE Products &rarr;</a>
             </div>
           </article>
         </div>
@@ -2884,13 +2963,13 @@
         <div class="footer-col">
           <h4>Site Pages</h4>
           <ul class="footer-links">
-            <li><a href="promotions.html">Promotions</a></li>
             <li><a href="index.html">Home</a></li>
+            <li><a href="promotions.html">Promotions</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="brands.html">Main Brands</a></li>
             <li><a href="products.html">Product Search</a></li>
-            <li><a href="events.html">Recent Events</a></li>
-            <li><a href="contact.html">Contact &amp; Enquiry</a></li>
+            <li><a href="events.html">News &amp; Events</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 
@@ -2918,7 +2997,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Bio-Station Limited. All rights reserved.</span>
-        <span>Multi-Page Redesign Prototype Concept &mdash; Static preview; sample catalog stock &amp; placeholder event dates are illustrative, and retained promotion posters require eligibility confirmation before ordering.</span>
+        <span>Multi-Page Redesign Prototype Concept &mdash; Static preview; sample catalog stock is illustrative, retained promotion posters require eligibility confirmation before ordering, and News &amp; Events entries are retained from bio-station.net.</span>
       </div>
     </div>
   </footer>
